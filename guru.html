@@ -178,6 +178,12 @@ details summary{cursor:pointer;font-weight:bold;margin-top:10px}
 @media (max-width:600px){.gt thead{display:none}.gt tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.gt td{display:block;border:0}}
 .sticky-save{padding:8px 12px!important}.sticky-save .btnrow{margin:0}
 @media (max-width:600px){.sticky-save p.small{display:none}.sticky-save button.big{padding:10px;font-size:15px}}
+
+.plink{text-decoration:none;background:#fff!important;color:var(--pri)!important;font-weight:bold;margin-left:auto}
+.gfoot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 28px}
+.gbtn{display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border-radius:10px;border:1.5px solid var(--pri);background:var(--card);color:var(--pri);font:inherit;font-size:15px;font-weight:bold;text-decoration:none;cursor:pointer}
+.gbtn:hover{background:var(--pri);color:#fff}
+@media (max-width:600px){.gfoot .gbtn{flex:1 1 100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -289,9 +295,10 @@ const TABS=[["pratinjau","👁 Pratinjau"],["jadwal","🗓 Jadwal & akses"],["ed
 function gShell(inner){
  const tok=G.token?'<span class="pill ok">Token GitHub tersimpan</span>':'<span class="pill">Mode lihat saja (belum ada token)</span>';
  const d=dirtyIds(),dirty=(d.length||schedChanged())?'<span class="pill warn">Ada perubahan belum disimpan</span>':"";
- app().innerHTML='<header class="top"><h1>Halaman Guru – Latihan PSAS Ganjil Informatika</h1><small>SMA Kartika XIX-1 Bandung • 2026/2027</small><div class="pills">'+tok+dirty+'</div></header>'+
+ app().innerHTML='<header class="top"><h1>Halaman Guru – Latihan PSAS Ganjil Informatika</h1><small>SMA Kartika XIX-1 Bandung • 2026/2027</small><div class="pills">'+tok+dirty+'<a class="pill plink" href="index.html" target="_blank" rel="noopener">🏠 Halaman murid ↗</a></div></header>'+
  '<nav class="gtabs">'+TABS.map(t=>'<button data-tab="'+t[0]+'" class="'+(G.tab===t[0]?"on":"")+'">'+t[1]+"</button>").join("")+'</nav><div id="gmsg" class="gmsg"></div>'+inner+
- '<p class="small" style="text-align:center;margin:18px 0"><a href="index.html">← Halaman depan murid</a></p>';
+ '<div class="gfoot"><a class="gbtn" href="index.html" target="_blank" rel="noopener">🏠 Buka halaman murid <span>↗</span></a><button class="gbtn" id="gTop">⬆ Ke atas</button></div>';
+ $("gTop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{G.tab=b.dataset.tab;gRender();window.scrollTo(0,0);});}
 function verSelect(id,sel){return '<select id="'+id+'">'+VERS.map(V=>'<option value="'+V.id+'"'+(V.id===sel?" selected":"")+">Kelas "+V.t+" – Versi "+V.v+"</option>").join("")+"</select>";}
 function gridNo(sel,attr){return '<div class="grid">'+ITEMS.map(x=>'<button class="'+(x.no===sel?"cur":"")+'" '+attr+'="'+x.no+'">'+x.no+"</button>").join("")+"</div>";}
