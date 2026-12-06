@@ -46,6 +46,7 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}
 ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
 ol.steps li{counter-increment:s;display:flex;gap:12px;font-size:15px;line-height:1.55}
 ol.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:99px;background:var(--t);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ex{display:block;margin-top:8px;background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;color:#1e293b}
 code{background:#0f172a;color:#e2f3ef;padding:2px 6px;border-radius:6px;font-size:13px}
 .ck{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;font-size:14.5px;width:100%;color:var(--ink)}
 .ck .box{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid #b9c1cb;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
@@ -75,13 +76,15 @@ const KELAS=["XII-F1","XII-F4","XII-F6","XII-F8"];
 const MISI={
  m1:{judul:"Misi 1 – Audit Listrik Rumahku",jenis:"Perbaikan",warna:["#dbeafe","#1e40af"],
   ringkas:"Ukur pemakaian listrik rumahmu, lalu rancang aturan otomatis untuk menghemat.",
-  pills:["Percabangan & ambang","Kasus uji","Analisis data","SDGs 7 & 13","1 hari"],
+  pills:["Aturan JIKA–MAKA","Ambang","Analisis data","SDGs 7 & 13","1 hari"],
   langkah:["Dalam satu hari, catat angka meteran listrik (sisa kWh token, atau angka kWh pada meteran pascabayar) pada <b>pagi, siang, sore, dan malam</b> di tabel tulis tangan: jam, angka, dan kegiatan di rumah saat itu.",
    "Hitung pemakaian di setiap rentang waktu (pagi–siang, siang–sore, sore–malam) dan totalnya. Tandai rentang paling boros dan tulis dugaan penyebabnya.",
-   "Pilih satu alat di rumah (lampu teras, kipas, pompa air, pengisi daya) dan rancang aturan otomatisnya dalam pseudocode dengan ambang. Contoh: <code>jika cahaya &lt; 300 DAN ada_orang maka nyalakan lampu selain itu matikan lampu</code>",
-   "Buat <b>3 kasus uji</b> untuk aturanmu: satu data normal, satu data tepat di batas ambang, satu data tidak valid. Tulis hasil yang diharapkan untuk tiap kasus.",
+   "Pilih satu alat di rumah (lampu teras, kipas, pompa air, atau pengisi daya). Tulis aturan otomatisnya dalam <b>kalimat biasa</b> dengan pola <b>JIKA … MAKA … SELAIN ITU …</b> Angka patokan di dalam aturan disebut <b>ambang</b>."+
+   '<span class="ex"><b>Contoh:</b> JIKA cahaya di teras kurang dari 300 <i>(ambang = 300)</i> DAN ada orang, MAKA lampu menyala. SELAIN ITU lampu mati.</span>',
+   "Uji aturanmu dengan <b>3 contoh keadaan</b>, lalu tulis apa yang terjadi pada alatmu di setiap keadaan."+
+   '<span class="ex"><b>Contoh untuk lampu teras:</b><br>1) <b>Keadaan biasa:</b> cahaya 120 dan ada orang → lampu <b>menyala</b>.<br>2) <b>Tepat di batas:</b> cahaya 300 dan ada orang → lampu <b>mati</b>, karena 300 tidak kurang dari 300.<br>3) <b>Data tidak masuk akal:</b> cahaya −50 → aturan tidak bisa dipakai; sensornya perlu dicek.</span>',
    "Tulis usulan penghematan dan perkiraan kWh serta rupiah yang bisa dihemat dalam sebulan. Pakai harga per kWh dari struk token atau tagihan rumahmu."],
-  bukti:["Foto tabel catatan meteran 4 kali dalam sehari (tulis tangan)","2 foto meteran listrik dengan kertas nama, kelas, dan tanggal","Lembar perhitungan pemakaian dan rentang waktu paling boros","Pseudocode aturan otomatis dan 3 kasus uji","Voice note 2–3 menit"]},
+  bukti:["Foto tabel catatan meteran 4 kali dalam sehari (tulis tangan)","2 foto meteran listrik dengan kertas nama, kelas, dan tanggal","Lembar perhitungan pemakaian dan rentang waktu paling boros","Aturan JIKA–MAKA dan 3 contoh pengujiannya","Voice note 2–3 menit"]},
  m2:{judul:"Misi 2 – Teknologi 4.0 di Sekitarku",jenis:"Perbaikan",warna:["#ccfbf1","#115e59"],
   ringkas:"Telusuri teknologi yang dipakai keluargamu, lalu susun aturan aman memakai AI.",
   pills:["IoT, cloud, big data, AI","Alur data","Etika AI","SDGs 9 & 11","1 hari"],
@@ -93,13 +96,15 @@ const MISI={
   bukti:["Foto catatan teknologi satu hari (tulis tangan) beserta pengelompokan pilarnya","Foto diagram alur data satu aplikasi","Catatan wawancara: 3 peluang dan 3 tantangan","Foto 5 aturan aman yang sudah ditempel, dengan kertas nama, kelas, dan tanggal","Voice note 2–3 menit"]},
  pg:{judul:"Pengayaan – Solusi 4.0 untuk Lingkunganku",jenis:"Pengayaan",warna:["#fef3c7","#92400e"],
   ringkas:"Khusus yang sudah tuntas. Rancang solusi teknologi untuk masalah nyata di sekitar rumah.",
-  pills:["Empat pilar 4.0","Pseudocode & kasus uji","Etika AI","SDGs 11/12/13","1 hari"],
+  pills:["Empat pilar 4.0","Aturan JIKA–MAKA","Etika AI","SDGs 11/12/13","1 hari"],
   langkah:["Temukan satu masalah nyata di sekitar rumah: genangan cileuncang, sampah menumpuk, kemacetan, lampu jalan mati, atau yang lain. Ambil 2 foto dengan kertas nama, kelas, dan tanggal.",
    "Kumpulkan data sederhana dalam satu hari pada tiga waktu (pagi, siang, sore), misalnya jumlah kendaraan yang lewat dalam 10 menit, atau banyaknya sampah di satu titik.",
    "Rancang solusinya dengan empat pilar: sensor apa yang dipasang (IoT), data disimpan di mana (cloud), pola apa yang dicari (big data), apa yang diprediksi (AI), dan aksi apa yang terjadi. Gambar alurnya.",
-   "Tulis pseudocode untuk satu aturan inti dengan ambang, beserta 3 kasus uji (normal, batas, tidak valid).",
-   "Buat satu halaman poster (tulis tangan atau digital) dan voice note <b>3 menit</b>. Sebutkan juga satu tantangan etika atau privasi dari solusimu dan cara mengatasinya."],
-  bukti:["2 foto masalah dengan kertas nama, kelas, dan tanggal","Foto tabel data tiga waktu dalam satu hari (tulis tangan)","Diagram alur solusi, pseudocode, dan 3 kasus uji","Poster satu halaman","Voice note 3 menit"]}
+   "Tulis satu aturan utama solusimu dengan pola <b>JIKA … MAKA … SELAIN ITU …</b>, lalu uji dengan <b>3 contoh keadaan</b>: keadaan biasa, tepat di batas, dan data tidak masuk akal."+
+   '<span class="ex"><b>Contoh:</b> JIKA genangan lebih dari 20 cm <i>(ambang = 20)</i> MAKA kirim peringatan ke HP warga. SELAIN ITU tidak ada peringatan.<br>1) <b>Biasa:</b> genangan 12 cm → tidak ada peringatan.<br>2) <b>Tepat di batas:</b> genangan 20 cm → tidak ada peringatan, karena 20 tidak lebih dari 20.<br>3) <b>Tidak masuk akal:</b> genangan −5 cm → sensor perlu dicek.</span>',
+   "Rangkum solusimu dalam <b>satu halaman tulis tangan</b> (alur, aturan, dan hasil uji), lalu rekam voice note <b>3 menit</b> yang menjelaskan solusimu dan satu hal yang harus dijaga agar aman bagi warga."+
+   '<span class="ex"><b>Contoh hal yang dijaga:</b> kamera pemantau genangan hanya merekam jalan, bukan rumah warga, dan rekamannya tidak disebarkan.</span>'],
+  bukti:["2 foto masalah dengan kertas nama, kelas, dan tanggal","Foto tabel data tiga waktu dalam satu hari (tulis tangan)","Gambar alur solusi, aturan JIKA–MAKA, dan 3 contoh pengujiannya","Rangkuman satu halaman (tulis tangan)","Voice note 3 menit"]}
 };
 const IC={
  m1:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
