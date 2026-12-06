@@ -71,15 +71,15 @@ html{-webkit-tap-highlight-color:transparent}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 :root{--spring:cubic-bezier(.32,.72,0,1)}
 .scr{will-change:transform,opacity}
-.in-fwd{animation:pushIn .5s var(--spring) both}
-.in-back{animation:popIn .5s var(--spring) both}
-.in-fade{animation:fadeIn .45s ease both}
+.in-fwd{animation:pushIn .72s var(--spring) both}
+.in-back{animation:popIn .72s var(--spring) both}
+.in-fade{animation:fadeIn .65s ease both}
 @keyframes pushIn{from{transform:translateX(34%);opacity:0}to{transform:none;opacity:1}}
 @keyframes popIn{from{transform:translateX(-26%);opacity:0}to{transform:none;opacity:1}}
 @keyframes fadeIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
-.rise{animation:rise .55s var(--spring) both;animation-delay:calc(var(--i,0)*45ms + 80ms)}
+.rise{animation:rise .8s var(--spring) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.misi,.ck,.chip,.pri,.sec,.back,.gm,.wa{transition:transform .25s var(--spring),box-shadow .25s ease,background-color .2s ease,border-color .2s ease}
+.misi,.ck,.chip,.pri,.sec,.back,.gm,.wa{transition:transform .32s var(--spring),box-shadow .32s ease,background-color .28s ease,border-color .28s ease}
 .misi:active,.ck:active,.chip:active,.pri:active,.sec:active,.back:active{transform:scale(.97)}
 @media (hover:hover){.misi:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.08)}.chip:hover,.sec:hover{border-color:var(--t)}.pri:hover{filter:brightness(1.06)}}
 .top{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:box-shadow .2s ease,border-color .2s ease;border-bottom-color:transparent}
@@ -88,11 +88,11 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .hero>*{will-change:transform,opacity}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);transform:translateY(var(--py,0px))}
 .ck .box{transition:transform .3s var(--spring),background-color .2s ease,border-color .2s ease}
-.ck .box.tickA{animation:tick .4s var(--spring)}
+.ck .box.tickA{animation:tick .5s var(--spring)}
 @keyframes tick{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-.pop{animation:pop .6s var(--spring)}
+.pop{animation:pop .75s var(--spring)}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
-#hs>*{animation:rise .5s var(--spring) both}
+#hs>*{animation:rise .7s var(--spring) both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -213,7 +213,7 @@ async function perbId(k,a,nisn){const e=new TextEncoder();const km=await crypto.
  return Array.from(new Uint8Array(x)).map(v=>v.toString(16).padStart(2,"0")).join("");}
 function hitungNaik(){const e=$("nb");if(!e)return;const A=+e.dataset.a,B=+e.dataset.b,dec=(String(B).split(".")[1]||"").length;
  if(matchMedia("(prefers-reduced-motion: reduce)").matches||isNaN(A)||isNaN(B)){e.textContent=e.dataset.b;return;}
- const t0=performance.now()+350,D=1300;const f=n=>{const k=Math.min(1,Math.max(0,(n-t0)/D)),v=A+(B-A)*(1-Math.pow(1-k,3));e.textContent=k>=1?e.dataset.b:v.toFixed(dec);if(k<1)requestAnimationFrame(f);else e.classList.add("pop");};requestAnimationFrame(f);}
+ const t0=performance.now()+450,D=1700;const f=n=>{const k=Math.min(1,Math.max(0,(n-t0)/D)),v=A+(B-A)*(1-Math.pow(1-k,3));e.textContent=k>=1?e.dataset.b:v.toFixed(dec);if(k<1)requestAnimationFrame(f);else e.classList.add("pop");};requestAnimationFrame(f);}
 async function lihatHasil(){
  const nisn=$("nisn").value.replace(/\D/g,""),o=$("hs");
  if(nisn.length<6){o.innerHTML='<p class="err">Tulis NISN-mu dengan benar.</p>';return;}
