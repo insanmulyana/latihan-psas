@@ -114,9 +114,10 @@ const IC={
  m2:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/>',
  pg:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'};
 const KEY="perbaikan_psas_xii";
+const PRATINJAU=/[?&]pratinjau=1/.test(location.search);
 let S=Object.assign({scr:"masuk",nama:"",kelas:"",absen:"",misi:"",cek:{},ai:"",terkirim:""},load());
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){if(PRATINJAU)return {scr:"beranda",nama:"Pratinjau Guru",kelas:"XII-F1",absen:"–"};try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+function save(){if(PRATINJAU)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function set(o){Object.assign(S,o);save();render();window.scrollTo(0,0);}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const $=id=>document.getElementById(id);
@@ -241,7 +242,7 @@ function render(){
  if(S.scr!=="masuk"&&!(S.nama&&S.kelas&&S.absen))S.scr="masuk";
  if((S.scr==="misi"||S.scr==="kirim")&&!MISI[S.misi])S.scr="beranda";
  const v={masuk:[scrMasuk,bindMasuk],beranda:[scrBeranda,bindBeranda],misi:[scrMisi,bindMisi],kirim:[scrKirim,bindKirim]}[S.scr];
- $("app").innerHTML=v[0]();v[1]();}
+ $("app").innerHTML=(PRATINJAU?'<div style="background:#b45309;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:7px">Mode pratinjau guru · tidak tersimpan</div>':"")+v[0]();v[1]();}
 render();
 </script>
 </body>

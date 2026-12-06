@@ -184,6 +184,13 @@ details summary{cursor:pointer;font-weight:bold;margin-top:10px}
 .gbtn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:14px;cursor:pointer;border-radius:8px;border:1px solid var(--line);padding:8px 14px;background:var(--card);color:var(--mut);text-decoration:none}
 .gbtn:hover{border-color:var(--pri);color:var(--pri)}
 @media (max-width:600px){#app .card .nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}#app .card .nav button{padding:9px 4px;font-size:13.5px;margin:0}}
+/* menu teks tanpa ikon, efek sorot halus */
+.gtabs{gap:4px;border-bottom:1px solid var(--line);padding-bottom:0;margin:12px 0}
+.gtabs button{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;color:var(--mut);font-weight:600;padding:10px 14px;margin-bottom:-1px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
+.gtabs button:hover{color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,transparent)}
+.gtabs button.on{background:transparent;color:var(--pri);border-color:var(--pri);font-weight:700}
+.gtabs button:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+#app button,.gbtn{transition:color .15s ease,background-color .15s ease,border-color .15s ease}
 </style>
 </head>
 <body>
@@ -291,13 +298,13 @@ function dirtyIds(){return VERS.map(V=>V.id).filter(id=>G.data[id]&&JSON.stringi
 function schedChanged(){return G.sched&&JSON.stringify(G.sched)!==G.schedOrig;}
 
 /* ---------- kerangka halaman ---------- */
-const TABS=[["pratinjau","👁 Pratinjau"],["jadwal","🗓 Jadwal & akses"],["edit","✏️ Edit soal"],["rekap","📊 Rekap nilai"],["perb","🎯 Perbaikan nilai"],["atur","⚙️ Pengaturan"]];
+const TABS=[["pratinjau","Pratinjau"],["jadwal","Jadwal & akses"],["edit","Edit soal"],["rekap","Rekap nilai"],["perb","Perbaikan nilai"],["atur","Pengaturan"]];
 function gShell(inner){
  const tok=G.token?'<span class="pill ok">Token GitHub tersimpan</span>':'<span class="pill">Mode lihat saja (belum ada token)</span>';
  const d=dirtyIds(),dirty=(d.length||schedChanged())?'<span class="pill warn">Ada perubahan belum disimpan</span>':"";
- app().innerHTML='<header class="top"><h1>Halaman Guru – Latihan PSAS Ganjil Informatika</h1><small>SMA Kartika XIX-1 Bandung • 2026/2027</small><div class="pills">'+tok+dirty+'<a class="pill plink" href="index.html" target="_blank" rel="noopener">🏠 Halaman murid ↗</a></div></header>'+
+ app().innerHTML='<header class="top"><h1>Halaman Guru – Latihan PSAS Ganjil Informatika</h1><small>SMA Kartika XIX-1 Bandung • 2026/2027</small><div class="pills">'+tok+dirty+'<a class="pill plink" href="index.html" target="_blank" rel="noopener">Halaman murid ↗</a></div></header>'+
  '<nav class="gtabs">'+TABS.map(t=>'<button data-tab="'+t[0]+'" class="'+(G.tab===t[0]?"on":"")+'">'+t[1]+"</button>").join("")+'</nav><div id="gmsg" class="gmsg"></div>'+inner+
- '<div class="gfoot"><a class="gbtn" href="index.html" target="_blank" rel="noopener">🏠 Buka halaman murid <span>↗</span></a><button class="gbtn" id="gTop">⬆ Ke atas</button></div>';
+ '<div class="gfoot"><a class="gbtn" href="index.html" target="_blank" rel="noopener">Buka halaman murid <span>↗</span></a><button class="gbtn" id="gTop">Ke atas</button></div>';
  $("gTop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{G.tab=b.dataset.tab;gRender();window.scrollTo(0,0);});}
 function verSelect(id,sel){return '<select id="'+id+'">'+VERS.map(V=>'<option value="'+V.id+'"'+(V.id===sel?" selected":"")+">Kelas "+V.t+" – Versi "+V.v+"</option>").join("")+"</select>";}
@@ -309,7 +316,7 @@ function tabPratinjau(){
  useFile(G.file);const n=Math.min(G.no,N),it=ITEMS[n-1];
  gShell('<div class="card"><label>Versi soal</label>'+verSelect("pv",G.file)+'<p class="small">Mode guru: semua soal, kunci, dan pembahasan dapat dilihat kapan saja tanpa menghabiskan kesempatan murid.</p>'+gridNo(n,"data-pn")+"</div>"+
   qcard(it,true,false,true)+'<div class="card"><div class="pembbox" style="margin-top:0"><div><b>Kunci:</b> '+esc(keyStr(it))+'</div><div class="pembtxt"><b>Pembahasan</b><br>'+mk(PEMB[n-1]||"–")+"</div></div>"+
-  '<div class="nav"><button id="pPrev" '+(n===1?"disabled":"")+'>← Sebelumnya</button><button id="pEdit">✏️ Edit soal ini</button><button id="pNext" class="pri" '+(n===N?"disabled":"")+">Berikutnya →</button></div></div>");
+  '<div class="nav"><button id="pPrev" '+(n===1?"disabled":"")+'>← Sebelumnya</button><button id="pEdit">Edit soal ini</button><button id="pNext" class="pri" '+(n===N?"disabled":"")+">Berikutnya →</button></div></div>");
  $("pv").onchange=e=>{G.file=e.target.value;G.no=1;gRender();};
  document.querySelectorAll("[data-pn]").forEach(b=>b.onclick=()=>{G.no=+b.dataset.pn;gRender();});
  $("pPrev").onclick=()=>{G.no=n-1;gRender();};$("pNext").onclick=()=>{G.no=n+1;gRender();};
@@ -325,9 +332,9 @@ function tabJadwal(){
  const get=k=>k.indexOf("pemb-")===0?s.pemb[k.slice(5)]:s.lat[k];
  gShell('<div class="card"><h2 style="margin-top:0">Latihan</h2><p class="small">Semua waktu dalam WIB. Kolom <b>Buka</b> boleh dikosongkan (berarti sudah dibuka). Murid yang sedang mengerjakan tetap boleh menyelesaikan latihannya walaupun latihan ditutup.</p>'+
   '<div class="tw"><table class="t gt"><thead><tr><th>Versi</th><th>Buka</th><th>Tutup</th></tr></thead><tbody>'+VERS.map(V=>row("Kelas "+V.t+" – Versi "+V.v,s.lat[V.id],V.id)).join("")+'</tbody></table></div></div>'+
-  '<div class="card"><h2 style="margin-top:0">Pembahasan</h2><p class="small">Berlaku untuk tombol 📖 Pembahasan di halaman depan dan pembahasan di halaman nilai murid. Saran: tutup pukul 00.00 pada hari ujian (XII: 3 Des, XI: 9 Des).</p>'+
+  '<div class="card"><h2 style="margin-top:0">Pembahasan</h2><p class="small">Berlaku untuk tombol Pembahasan di halaman depan dan pembahasan di halaman nilai murid. Saran: tutup pukul 00.00 pada hari ujian (XII: 3 Des, XI: 9 Des).</p>'+
   '<div class="tw"><table class="t gt"><thead><tr><th>Tingkat</th><th>Buka</th><th>Tutup</th></tr></thead><tbody>'+["XI","XII"].map(T=>row("Pembahasan "+T,s.pemb[T],"pemb-"+T)).join("")+'</tbody></table></div></div>'+
-  '<div class="card"><div class="btnrow"><button id="jSave" class="pri big">💾 Simpan jadwal ke situs</button><button id="jReset">Batalkan perubahan</button></div><p class="small">Perubahan terlihat murid ±1 menit setelah disimpan. Perlu token GitHub (tab Pengaturan).</p></div>');
+  '<div class="card"><div class="btnrow"><button id="jSave" class="pri big">Simpan jadwal ke situs</button><button id="jReset">Batalkan perubahan</button></div><p class="small">Perubahan terlihat murid ±1 menit setelah disimpan. Perlu token GitHub (tab Pengaturan).</p></div>');
  document.querySelectorAll("input[data-k]").forEach(el=>el.onchange=()=>{get(el.dataset.k)[el.dataset.f]=el.value;gRender();});
  document.querySelectorAll("button[data-q]").forEach(b=>b.onclick=()=>{const o=get(b.dataset.k),q=b.dataset.q;
   if(q==="buka")o.b=nowLocal();if(q==="kosong")o.b="";if(q==="tutup")o.t=nowLocal();if(q==="plus")o.t=addDay(o.t||nowLocal());gRender();});
@@ -336,7 +343,7 @@ function tabJadwal(){
 async function simpanJadwal(){
  if(!G.token){flash("Untuk menyimpan, isi token GitHub dulu di tab <b>Pengaturan</b>.","err");return;}
  const s=G.sched;for(const k of Object.keys(s.lat).map(x=>s.lat[x]).concat([s.pemb.XI,s.pemb.XII]))if(!k.t){flash("Kolom <b>Tutup</b> tidak boleh kosong.","err");return;}
- if(G.busy)return;G.busy=true;flash("⏳ Menyimpan jadwal…");
+ if(G.busy)return;G.busy=true;flash("Menyimpan jadwal…");
  try{const files={};
   for(const V of VERS){const o=G.data[V.id].cfg,d={cfg:{BUKA:localToIso(s.lat[V.id].b,o.BUKA),TUTUP:localToIso(s.lat[V.id].t,o.TUTUP),PEMB_BUKA:localToIso(s.pemb[V.t].b,o.PEMB_BUKA),PEMB_TUTUP:localToIso(s.pemb[V.t].t,o.PEMB_TUTUP)}};
    for(const f of [V.id+".html","pembahasan-"+V.id+".html"])files[f]=applyTo(await ambilFile(f),d);}
@@ -386,12 +393,12 @@ function tabEdit(){
   '<div class="card editor"><h2 style="margin-top:0">Soal '+n+' <span class="small">• '+esc(BNAMA[it.type])+" • skor "+it.maks+" • "+esc(it.tp)+"</span></h2>"+
   it.stim.map(editorBlok).join("")+'<div class="eb"><label>Pertanyaan</label>'+TA(it.q,'id="eq"',2)+"</div>"+
   '<div class="eb">'+editorJawab(it,k)+'</div><div class="eb"><label>Pembahasan (tulis **teks** untuk huruf tebal; setiap baris baru tampil sebagai baris baru; awali baris dengan • untuk poin)</label>'+TA(d.pemb[n-1],'id="epemb"',10)+"</div>"+
-  '<p id="evalid" class="msg-err"></p><div class="btnrow"><button id="eUndo">↩ Kembalikan soal ini</button></div></div>'+
+  '<p id="evalid" class="msg-err"></p><div class="btnrow"><button id="eUndo">Kembalikan soal ini</button></div></div>'+
   '<h3 style="margin:16px 4px 6px">Pratinjau tampilan murid</h3><div id="eprev"></div>'+
-  '<div class="card sticky-save"><div class="btnrow"><button id="eSave" class="pri big">💾 Simpan '+(dir.length?dir.length+" versi yang diubah":"perubahan")+' ke situs</button></div><p class="small">'+(dir.length?"Belum disimpan: "+dir.map(x=>{const v=vinfo(x);return v.t+" V"+v.v;}).join(", ")+". ":"")+'Dokumen Word kunci tidak ikut berubah; minta Claude membuat ulang bila perlu.</p></div>');
+  '<div class="card sticky-save"><div class="btnrow"><button id="eSave" class="pri big">Simpan '+(dir.length?dir.length+" versi yang diubah":"perubahan")+' ke situs</button></div><p class="small">'+(dir.length?"Belum disimpan: "+dir.map(x=>{const v=vinfo(x);return v.t+" V"+v.v;}).join(", ")+". ":"")+'Dokumen Word kunci tidak ikut berubah; minta Claude membuat ulang bila perlu.</p></div>');
  const prev=()=>{useFile(G.file);$("eprev").innerHTML=qcard(ITEMS[n-1],true,false,true)+'<div class="card"><div class="pembbox" style="margin-top:0"><div><b>Kunci:</b> '+esc(keyStr(ITEMS[n-1]))+'</div><div class="pembtxt"><b>Pembahasan</b><br>'+mk(PEMB[n-1]||"–")+"</div></div></div>";
   $("evalid").textContent=validasi(d.items[n-1],d.keys[n-1]);
-  const b=$("eSave"),dd=dirtyIds();b.textContent="💾 Simpan "+(dd.length?dd.length+" versi yang diubah":"perubahan")+" ke situs";};
+  const b=$("eSave"),dd=dirtyIds();b.textContent="Simpan "+(dd.length?dd.length+" versi yang diubah":"perubahan")+" ke situs";};
  const upd=fn=>e=>{fn(e.target);prev();};
  document.querySelectorAll("[data-blk]").forEach(el=>el.oninput=upd(t=>{const b=it.stim[+t.dataset.blk];
   if(t.dataset.p)b[+t.dataset.p]=t.value;
@@ -418,7 +425,7 @@ async function simpanSoal(){
  const ids=dirtyIds();if(!ids.length){flash("Belum ada perubahan soal.");return;}
  if(!G.token){flash("Untuk menyimpan, isi token GitHub dulu di tab <b>Pengaturan</b>.","err");return;}
  for(const id of ids){const d=G.data[id];for(let i=0;i<d.items.length;i++){const m=validasi(d.items[i],d.keys[i]);if(m){const v=vinfo(id);flash("Belum bisa disimpan: Kelas "+v.t+" Versi "+v.v+" soal "+(i+1)+" – "+esc(m),"err");return;}}}
- if(G.busy)return;G.busy=true;flash("⏳ Menyimpan perubahan soal…");
+ if(G.busy)return;G.busy=true;flash("Menyimpan perubahan soal…");
  try{const files={};
   for(const id of ids){const d=G.data[id];for(const f of [id+".html","pembahasan-"+id+".html"])files[f]=applyTo(await ambilFile(f),{items:d.items,keys:d.keys,pemb:d.pemb});}
   await commitFiles(files,"Halaman guru: edit soal "+ids.map(x=>x.toUpperCase()).join(", "));
@@ -438,7 +445,7 @@ function tabRekap(){
   const avg=nil.length?Math.round(nil.reduce((a,b)=>a+b,0)/nil.length*10)/10:"–",tun=nil.filter(x=>x>=78).length;
   body='<div class="card"><div class="kv"><div><b>'+vis.length+'</b>Murid</div><div><b>'+String(avg).replace(".",",")+'</b>Rata-rata terbaik</div><div><b>'+tun+'</b>Tuntas (≥ 78)</div><div><b>'+(nil.length-tun)+'</b>Belum tuntas</div></div>'+
   '<div class="erow"><select id="rk"><option value="">Semua kelas</option>'+kls.map(k=>'<option'+(k===f?" selected":"")+">"+esc(k)+"</option>").join("")+'</select><input id="rq" placeholder="Cari nama/absen…" value="'+esc(G.fq||"")+'"></div>'+
-  '<div class="tw"><table class="t rk"><thead><tr>'+head.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+vis.map(r=>"<tr>"+r.map((c,i)=>"<td"+(i===nilaiIdx?' class="'+(parseFloat(String(c).replace(",","."))>=78?"ok":"no")+'"':"")+">"+esc(c)+"</td>").join("")+"</tr>").join("")+'</tbody></table></div><div class="btnrow"><button id="rCopy">📋 Salin tabel (tempel ke Excel)</button></div><p class="small">Data per '+esc(new Date(R.waktu).toLocaleString("id-ID"))+".</p></div>";
+  '<div class="tw"><table class="t rk"><thead><tr>'+head.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+vis.map(r=>"<tr>"+r.map((c,i)=>"<td"+(i===nilaiIdx?' class="'+(parseFloat(String(c).replace(",","."))>=78?"ok":"no")+'"':"")+">"+esc(c)+"</td>").join("")+"</tr>").join("")+'</tbody></table></div><div class="btnrow"><button id="rCopy">Salin tabel (tempel ke Excel)</button></div><p class="small">Data per '+esc(new Date(R.waktu).toLocaleString("id-ID"))+".</p></div>";
   const ia=head.indexOf("Absen"),ist=head.indexOf("Status terakhir"),info={};
   rows.forEach(r=>{const k=String(r[0]).toUpperCase(),a=parseInt(r[ia],10);if(!a)return;const sel=String(r[nilaiIdx]).trim()!=="";(info[k]=info[k]||{})[a]=sel?"ok":"mulai";});
   const semua=KELAS_T.XI.concat(KELAS_T.XII).filter(k=>!f||k===f);
@@ -447,18 +454,18 @@ function tabRekap(){
   body+='<div class="card"><h3 style="margin-top:0">Belum mengerjakan (absen 1–'+JML_SISWA+')</h3><p class="small">Dihitung dari nilai yang sudah masuk rekap. <b>Sudah mulai</b> = sudah menekan Mulai tetapi belum mengumpulkan.</p>'+
    '<div class="tw"><table class="t rk"><thead><tr><th>Kelas</th><th>Selesai</th><th>Belum mengerjakan</th><th>Sudah mulai, belum kumpul</th></tr></thead><tbody>'+
    blm.map(x=>"<tr><td><b>"+x.k+"</b></td><td>"+x.sel+"/"+JML_SISWA+'</td><td class="'+(x.b.length?"no":"ok")+'">'+(x.b.length?x.b.length+" murid: "+x.b.join(", "):"Semua sudah ✓")+"</td><td>"+(x.s.length?x.s.join(", "):"–")+"</td></tr>").join("")+
-   '</tbody></table></div><div class="btnrow"><button id="bCopy">📋 Salin daftar (untuk dikirim ke grup kelas)</button></div></div>';
+   '</tbody></table></div><div class="btnrow"><button id="bCopy">Salin daftar (untuk dikirim ke grup kelas)</button></div></div>';
   const A=R.analisis||[];if(A.length>1){const ah=A[0],ar=A.slice(1).filter(r=>!f||String(r[0])===f.split("-")[0]);
    body+='<div class="card"><h3 style="margin-top:0">Analisis butir soal</h3><p class="small">Soal dengan capaian rendah (merah) paling perlu dibahas ulang di kelas.</p><div class="tw"><table class="t rk"><thead><tr>'+ah.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+ar.map(r=>{const p=parseFloat(String(r[ah.indexOf("% capaian")]).replace(",","."));return "<tr"+(p<50?' class="low"':"")+">"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>";}).join("")+"</tbody></table></div></div>";}}
- gShell('<div class="card"><div class="btnrow"><button id="rLoad" class="pri">🔄 '+(R?"Muat ulang":"Muat")+' rekap nilai</button></div></div>'+body+
+ gShell('<div class="card"><div class="btnrow"><button id="rLoad" class="pri">'+(R?"Muat ulang":"Muat")+' rekap nilai</button></div></div>'+body+
   '<div class="card"><h3 style="margin-top:0">Beri kesempatan tambahan</h3><p class="small">Untuk murid yang kesempatannya habis atau hangus (misalnya HP bermasalah). Berlaku saat ia menekan Mulai berikutnya.</p><div class="erow"><select id="tk">'+KELAS_T.XI.concat(KELAS_T.XII).map(k=>"<option>"+k+"</option>").join("")+'</select><input id="ta" type="number" min="1" max="60" placeholder="Absen"><input id="tn" type="number" min="1" max="5" value="1" title="Jumlah kesempatan"><button id="tGo">Tambah</button></div></div>');
- $("rLoad").onclick=async()=>{flash("⏳ Memuat rekap…");try{const r=await rekapCall({action:"rekap"});if(!r||!r.ok)throw new Error(r&&r.error||"tidak ada jawaban");G.rekap=r;gRender();flash("✓ Rekap dimuat.","ok");}catch(e){flash("Gagal memuat rekap: "+esc(e.message||e)+". Periksa URL dan kata sandi guru di tab Pengaturan.","err");}};
+ $("rLoad").onclick=async()=>{flash("Memuat rekap…");try{const r=await rekapCall({action:"rekap"});if(!r||!r.ok)throw new Error(r&&r.error||"tidak ada jawaban");G.rekap=r;gRender();flash("✓ Rekap dimuat.","ok");}catch(e){flash("Gagal memuat rekap: "+esc(e.message||e)+". Periksa URL dan kata sandi guru di tab Pengaturan.","err");}};
  if($("rk"))$("rk").onchange=e=>{G.fk=e.target.value;gRender();};
  if($("rq"))$("rq").oninput=e=>{G.fq=e.target.value;clearTimeout(G._t);G._t=setTimeout(()=>{gRender();const x=$("rq");if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length);}},350);};
  if($("bCopy"))$("bCopy").onclick=()=>{const t=(G._blm||[]).filter(x=>x.b.length||x.s.length).map(x=>"Kelas "+x.k+(x.b.length?"\nBelum mengerjakan latihan PSAS: absen "+x.b.join(", "):"")+(x.s.length?"\nSudah mulai tetapi belum mengumpulkan: absen "+x.s.join(", "):"")).join("\n\n")||"Semua murid sudah mengerjakan.";navigator.clipboard.writeText(t).then(()=>toast("Daftar disalin. Tempel di grup WhatsApp kelas."),()=>toast("Gagal menyalin."));};
  if($("rCopy"))$("rCopy").onclick=()=>{const t=[...document.querySelectorAll("table.rk")][0];const txt=[...t.rows].map(r=>[...r.cells].map(c=>c.textContent).join("\t")).join("\n");navigator.clipboard.writeText(txt).then(()=>toast("Tabel disalin. Tempel di Excel atau Google Sheets."),()=>toast("Gagal menyalin."));};
  $("tGo").onclick=async()=>{const k=$("tk").value,a=$("ta").value.trim(),n=$("tn").value||1;if(!a){flash("Isi nomor absen.","err");return;}
-  flash("⏳ Menambah kesempatan…");try{const r=await rekapCall({action:"tambah",kelas:k,absen:a,n:n});if(!r||!r.ok)throw new Error(r&&r.error||"gagal");flash("✓ "+esc(k)+" absen "+esc(a)+" mendapat "+esc(n)+" kesempatan tambahan.","ok");}catch(e){flash("Gagal: "+esc(e.message||e),"err");}};}
+  flash("Menambah kesempatan…");try{const r=await rekapCall({action:"tambah",kelas:k,absen:a,n:n});if(!r||!r.ok)throw new Error(r&&r.error||"gagal");flash("✓ "+esc(k)+" absen "+esc(a)+" mendapat "+esc(n)+" kesempatan tambahan.","ok");}catch(e){flash("Gagal: "+esc(e.message||e),"err");}};}
 
 
 /* ---------- 4b. Perbaikan nilai (hasil tampil di perbaikan.html) ---------- */
@@ -505,18 +512,21 @@ async function perbSiapkan(k){
 function perbTampil(x){const naik=(x.b!=null&&x.a!=null)?Math.round((x.b-x.a)*100)/100:null;
  return (x.s==="Terverifikasi"?'<div style="background:#e8f6ec;color:#14532d;border-radius:12px;padding:12px;font-weight:600">✓ Kirimanmu sudah diperiksa dan diterima. Kerja bagus!</div>':'<div style="background:#fef3c7;color:#92400e;border-radius:12px;padding:12px;font-weight:600">Kirimanmu perlu dilengkapi. Baca catatan guru di bawah, lalu kirim ulang ya.</div>')+
   (x.t?'<p style="margin:10px 0 0;font-size:14px">Tugas: <b>'+esc(x.t)+'</b></p>':'')+
-  (x.b!=null?'<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 4px"><div style="text-align:center"><small style="color:#64748b">Nilai PSAS</small><div style="font-size:24px;font-weight:800;color:#64748b">'+esc(x.a)+'</div></div><div style="font-size:20px;color:#64748b">→</div><div style="text-align:center"><small style="color:#64748b">Nilai baru</small><div style="font-size:30px;font-weight:800;color:#0f766e">'+esc(x.b)+'</div></div></div>'+(naik>0?'<p style="text-align:center;margin:0;font-weight:700;color:#0f766e">Naik '+naik+' poin 🎉</p>':''):'')+
+  (x.b!=null?'<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 4px"><div style="text-align:center"><small style="color:#64748b">Nilai PSAS</small><div style="font-size:24px;font-weight:800;color:#64748b">'+esc(x.a)+'</div></div><div style="font-size:20px;color:#64748b">→</div><div style="text-align:center"><small style="color:#64748b">Nilai baru</small><div style="font-size:30px;font-weight:800;color:#0f766e">'+esc(x.b)+'</div></div></div>'+(naik>0?'<p style="text-align:center;margin:0;font-weight:700;color:#0f766e">Naik '+naik+' poin </p>':''):'')+
   (x.c?'<p style="margin:10px 0 0;font-size:14px;line-height:1.5">Catatan guru: '+esc(x.c)+'</p>':'');}
+function perbPratinjau(){return '<div class="card"><h3 style="margin-top:0">Halaman perbaikan seperti yang dilihat murid</h3><p class="small">Mode pratinjau: Bapak bisa membuka Pilihan 1, Pilihan 2, dan Penambahan Nilai tanpa masuk sebagai murid. Tidak ada yang tersimpan.</p>'+
+ '<div class="btnrow"><a class="gbtn" href="perbaikan.html?pratinjau=1" target="_blank" rel="noopener">Buka di tab baru ↗</a></div>'+
+ '<iframe src="perbaikan.html?pratinjau=1" title="Pratinjau halaman perbaikan" style="width:390px;max-width:100%;height:720px;border:1px solid var(--line);border-radius:22px;display:block;margin:10px auto 0;background:#fff"></iframe></div>';}
 function tabPerb(){
  const D=perbData();
  if(!D){gShell('<div class="card"><h2 style="margin-top:0">Perbaikan nilai: muat data murid dulu</h2>'+
   '<p>Pilih file <b>Rekap Penilaian Per Peserta</b> (.xlsx) hasil unduhan Pijar, yang berisi nama, NISN, kelas, dan nilai PSAS. Cukup sekali di setiap perangkat.</p>'+
-  '<input type="file" id="pf" accept=".xlsx"><p class="small">File dibaca di browser ini saja dan <b>tidak diunggah ke mana pun</b>. NISN dipakai agar setiap murid hanya bisa melihat hasilnya sendiri di halaman perbaikan.</p></div>');
-  $("pf").onchange=async e=>{const f=e.target.files[0];if(!f)return;flash("⏳ Membaca file…");
+  '<input type="file" id="pf" accept=".xlsx"><p class="small">File dibaca di browser ini saja dan <b>tidak diunggah ke mana pun</b>. NISN dipakai agar setiap murid hanya bisa melihat hasilnya sendiri di halaman perbaikan.</p></div>'+perbPratinjau());
+  $("pf").onchange=async e=>{const f=e.target.files[0];if(!f)return;flash("Membaca file…");
    try{const D=perbParse(await bacaXlsx(await f.arrayBuffer()));localStorage.setItem(PERB_KEY,JSON.stringify(D));G.perb=D;G.perbIds={};G.pk=Object.keys(D).sort()[0];gRender();
     flash("✓ Data dimuat: "+Object.keys(D).sort().map(k=>k+" ("+D[k].length+")").join(", ")+".","ok");}catch(err){flash("Gagal membaca file: "+esc(err.message||err),"err");}};return;}
  const ks=Object.keys(D).sort();if(!G.pk||!D[G.pk])G.pk=ks[0];const k=G.pk,L=D[k];
- if(!G.perbHasil||L.some((m,i)=>m&&G.perbIds[k+"|"+(i+1)]===undefined)){gShell('<div class="card">⏳ Menyiapkan daftar '+esc(k)+'…</div>');
+ if(!G.perbHasil||L.some((m,i)=>m&&G.perbIds[k+"|"+(i+1)]===undefined)){gShell('<div class="card">Menyiapkan daftar '+esc(k)+'…</div>');
   perbSiapkan(k).then(()=>{if(G.tab==="perb")gRender();}).catch(e=>flash("Gagal memuat hasil: "+errText(e),"err"));return;}
  const H=G.perbHasil,hasilOf=a=>H[G.perbIds[k+"|"+a]];
  const daftar=L.map((m,i)=>({m,a:i+1})).filter(x=>x.m&&(x.m.v==null||x.m.v<=PERB_MAKS));
@@ -532,13 +542,13 @@ function tabPerb(){
   '<div class="erow" style="align-items:center"><b>Skor: <span id="pSk">0</span>/16</b><label class="small">Nilai baru <input id="pB" type="number" step="0.01" min="0" max="100" style="width:90px" value="'+esc(x.b!=null?x.b:"")+'"></label><span class="small">(otomatis dari rubrik, boleh diubah)</span></div>'+
   '<label style="font-weight:bold;font-size:14px">Catatan untuk murid</label><textarea id="pC" rows="2" placeholder="Contoh: Data meteranmu lengkap, aturan JIKA–MAKA-nya tepat.">'+esc(x.c||"")+'</textarea>'+
   '<label style="font-weight:bold;font-size:14px;margin-top:10px;display:block">Pratinjau: yang akan dilihat murid</label><div id="pPrev" style="max-width:380px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;color:#0f172a"></div>'+
-  '<div class="btnrow"><button id="pSave" class="pri">💾 Simpan & tampilkan ke murid</button>'+(x.s?'<button id="pDel">Hapus hasil</button>':'')+'<button id="pX">Tutup</button></div></div>';}
+  '<div class="btnrow"><button id="pSave" class="pri">Simpan & tampilkan ke murid</button>'+(x.s?'<button id="pDel">Hapus hasil</button>':'')+'<button id="pX">Tutup</button></div></div>';}
  gShell(ed+'<div class="card"><div class="erow" style="align-items:center"><select id="pK">'+ks.map(x=>'<option'+(x===k?" selected":"")+'>'+x+'</option>').join("")+'</select>'+
   '<span class="small">Sudah diperiksa: <b>'+sudah+'</b> dari '+daftar.length+' murid (nilai di atas '+PERB_MAKS+' tidak ditampilkan)</span></div>'+
   '<div class="tw"><table class="t rk"><thead><tr><th>Absen</th><th>Nama</th><th>PSAS</th><th>Hasil</th><th></th></tr></thead><tbody>'+
   daftar.map(o=>{const x=hasilOf(o.a);return '<tr><td>'+o.a+'</td><td>'+esc(o.m.n)+'</td><td>'+esc(o.m.v==null?"–":o.m.v)+'</td><td class="'+(x?(x.s==="Terverifikasi"?"ok":"no"):"")+'">'+(x?esc(x.s)+(x.b!=null?" → "+esc(x.b):""):"–")+'</td><td><button data-pa="'+o.a+'">'+(x?"Ubah":"Periksa")+'</button></td></tr>';}).join("")+
   '</tbody></table></div><p class="small">Hasil yang disimpan muncul di halaman <a href="perbaikan.html" target="_blank">Perbaikan Nilai</a> ±1 menit kemudian. Murid melihatnya dengan memasukkan NISN. Perlu token GitHub (tab Pengaturan).</p></div>'+
-  '<div class="card"><div class="btnrow"><button id="pRe">🔄 Muat ulang hasil</button><button id="pGanti">Ganti file data murid</button></div></div>');
+  '<div class="card"><div class="btnrow"><button id="pRe">Muat ulang hasil</button><button id="pGanti">Ganti file data murid</button></div></div>'+perbPratinjau());
  $("pK").onchange=e=>{G.pk=e.target.value;G.pa=0;gRender();};
  document.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{G.pa=+b.dataset.pa;gRender();window.scrollTo(0,0);});
  $("pRe").onclick=()=>{G.perbHasil=null;gRender();};
@@ -551,7 +561,7 @@ function tabPerb(){
  const upd0=upd;upd=a=>{upd0(a);prev();};
  document.querySelectorAll("[data-rb]").forEach(e=>e.onchange=()=>upd(true));["pS","pT"].forEach(i=>$(i).onchange=prev);["pB","pC"].forEach(i=>$(i).oninput=prev);upd(false);
  $("pX").onclick=()=>{G.pa=0;gRender();};
- const simpan=async(entry)=>{if(!G.token){flash("Untuk menyimpan, isi token GitHub dulu di tab <b>Pengaturan</b>.","err");return;}if(G.busy)return;G.busy=true;flash("⏳ Menyimpan…");
+ const simpan=async(entry)=>{if(!G.token){flash("Untuk menyimpan, isi token GitHub dulu di tab <b>Pengaturan</b>.","err");return;}if(G.busy)return;G.busy=true;flash("Menyimpan…");
   try{let cur={};try{cur=JSON.parse(await ambilFile("hasil-perbaikan.json")||"{}");}catch(e){cur={};}
    if(entry)cur[id]=entry;else delete cur[id];
    await commitFiles({"hasil-perbaikan.json":JSON.stringify(cur,null,0)+"\n"},"Hasil perbaikan nilai: "+k+" absen "+a);
@@ -583,15 +593,15 @@ function tabAtur(){
   '<div class="btnrow"><button id="sTest">Uji koneksi</button><button id="sPasang" class="pri">Pasang URL ini ke semua latihan</button></div>'+
   '<p class="small">"Pasang ke semua latihan" membuat nilai murid otomatis masuk ke Google Sheet dan mengaktifkan batas percobaan di server. URL dipasang di keempat latihan. Kata sandi guru <b>tidak</b> ikut dipasang.</p></div>');
  const ambil=()=>{G.token=$("st").value.trim();G.ingat=$("si").checked;G.rekapUrl=$("su").value.trim();G.kunci=$("sk").value;gSaveSettings();};
- $("sSave").onclick=async()=>{ambil();if(!G.token){flash("Token masih kosong.","err");return;}flash("⏳ Menguji token…");
+ $("sSave").onclick=async()=>{ambil();if(!G.token){flash("Token masih kosong.","err");return;}flash("Menguji token…");
   try{const r=await fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo,{headers:{"Authorization":"Bearer "+G.token,"Accept":"application/vnd.github+json"}});const j=await r.json();
    if(!r.ok)throw new Error(r.status+" "+(j.message||""));if(!(j.permissions&&j.permissions.push))throw new Error("403 token hanya bisa membaca");
    flash("✓ Token berfungsi dan bisa menyimpan ke repo latihan-psas.","ok");gRender();flash("✓ Token berfungsi dan bisa menyimpan ke repo latihan-psas.","ok");}catch(e){flash("Token belum bisa dipakai: "+errText(e),"err");}};
  $("sDel").onclick=()=>{G.token="";gSaveSettings();gRender();flash("Token dihapus dari perangkat ini.");};
- $("sTest").onclick=async()=>{ambil();if(!G.rekapUrl){flash("Isi URL Web App dulu.","err");return;}flash("⏳ Menguji koneksi rekap…");
+ $("sTest").onclick=async()=>{ambil();if(!G.rekapUrl){flash("Isi URL Web App dulu.","err");return;}flash("Menguji koneksi rekap…");
   try{const r=await rekapCall({action:"rekap"});if(!r||!r.ok)throw new Error(r&&r.error||"tidak ada jawaban");G.rekap=r;flash("✓ Tersambung. Rekap berisi "+Math.max(0,(r.rekap||[]).length-1)+" murid.","ok");}catch(e){flash("Belum tersambung: "+esc(e.message||e),"err");}};
  $("sPasang").onclick=async()=>{ambil();if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(G.rekapUrl)){flash("URL harus diawali https://script.google.com/macros/s/ dan diakhiri /exec.","err");return;}
-  if(!G.token){flash("Isi token GitHub dulu (bagian atas).","err");return;}if(G.busy)return;G.busy=true;flash("⏳ Memasang URL rekap ke semua latihan…");
+  if(!G.token){flash("Isi token GitHub dulu (bagian atas).","err");return;}if(G.busy)return;G.busy=true;flash("Memasang URL rekap ke semua latihan…");
   try{const files={};for(const V of VERS)for(const f of [V.id+".html","pembahasan-"+V.id+".html"])files[f]=applyTo(await ambilFile(f),{cfg:{URL_REKAP:G.rekapUrl}});
    await commitFiles(files,"Halaman guru: pasang URL rekap Google Sheet");flash("✓ URL rekap terpasang. Mulai ±1 menit lagi, nilai murid otomatis masuk ke Google Sheet.","ok");}
   catch(e){flash("Gagal: "+errText(e),"err");}finally{G.busy=false;}};}
@@ -599,7 +609,7 @@ function tabAtur(){
 /* ---------- mulai ---------- */
 async function guruInit(){
  gLoadSettings();
- app().innerHTML='<header class="top"><h1>Halaman Guru – Latihan PSAS Ganjil Informatika</h1></header><div class="card">⏳ Memuat data soal…</div>';
+ app().innerHTML='<header class="top"><h1>Halaman Guru – Latihan PSAS Ganjil Informatika</h1></header><div class="card">Memuat data soal…</div>';
  try{
   for(const V of VERS){const d=parseFile(await ambilFile(V.id+".html"));G.data[V.id]=d;G.orig[V.id]=JSON.stringify({i:d.items,k:d.keys,p:d.pemb});}
   const s={lat:{},pemb:{}};VERS.forEach(V=>{const c=G.data[V.id].cfg;s.lat[V.id]={b:isoToLocal(c.BUKA),t:isoToLocal(c.TUTUP)};if(!s.pemb[V.t])s.pemb[V.t]={b:isoToLocal(c.PEMB_BUKA),t:isoToLocal(c.PEMB_TUTUP)};});
