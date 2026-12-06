@@ -164,7 +164,7 @@ function scrBeranda(){
   ["5","Kirim lewat <b>Gmail</b> atau <b>WhatsApp</b> dari halaman ini. Setelah itu guru akan memanggilmu untuk verifikasi lisan ±5 menit."]]
  .map(r=>'<div class="rule"><i>'+r[0]+'</i><span>'+r[1]+'</span></div>').join("")+
  '<details><summary>Cara dinilai</summary><table class="rb"><tr><td>Data asli</td><td>Dicatat sendiri, ditulis tangan, foto berlabel</td></tr><tr><td>Kaitan materi</td><td>Konsep informatika dipakai tepat</td></tr><tr><td>Penalaran</td><td>Kesimpulan sesuai data</td></tr><tr><td>Penjelasan lisan</td><td>Menjelaskan dengan kata sendiri</td></tr></table>'+
- '<p class="mut" style="font-size:13px;margin-top:8px">Setiap aspek bernilai 1–4. Perbaikan: nilai akhir paling tinggi 78. Penambahan nilai: nilai bertambah 2, 3, atau 5 poin.</p></details></div>'+
+ '</details></div>'+
  '<div class="pad"><b style="font-size:15px">Perbaikan – pilih salah satu</b>'+card("m1")+card("m2")+
  '<b style="font-size:15px;margin-top:6px">Penambahan Nilai – khusus yang sudah tuntas</b>'+card("pg")+
  '<button class="sec" id="out" style="height:44px;font-size:14px;border-color:#d4d9e0;color:var(--mut)">Bukan '+esc(S.nama.split(" ")[0])+'? Ganti akun</button></div>'+foot;}
