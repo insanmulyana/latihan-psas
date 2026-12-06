@@ -18,7 +18,7 @@ button{cursor:pointer}
 h1{margin:6px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .mut{color:var(--mut);font-size:14px;margin:0}
 .lbl{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:8px}
-.inp{height:48px;border:1px solid #d4d9e0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;width:100%}
+.inp{font-family:inherit;color:inherit;height:48px;border:1px solid #d4d9e0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;width:100%}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .chip{height:46px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid #d4d9e0;background:#fff;color:var(--ink)}
 .chip.on{border:2px solid var(--t);background:var(--ts);color:var(--t)}
@@ -72,6 +72,7 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
 <script>
 "use strict";
 const EMAIL="insanmulyana@gmail.com";
+const DAFTAR={"XII-F1":["Agdi Naufal Rahman","Agnia Nur Sani Firdausi","Alfha Muchsin Yudha Nugraha","Amelia Reisya Hidayat","Dzahra Marlia Munigar","Fachriza Bima Nurkhasan","Faisal Ahmad Jabir","Faizal Dimas Hermawan","Hawa Syakira Rianti","Isyfi Agsilna Hanifa","Jacky Zeihan Al Ghazali","Kalea Deaphenia Mutiara Ameris","Keysha Ramadani Rahman","Khalisa Silvana Putri","Medina Aulia Wulansari","Mefa Putri Prayata","Meiliana Hiu Lienzie","Mohammad Rafif Dwi Ramadhan Sa'id","Muhammad Daffa Raditya","Na'ila Izz Zayanti","Nabila Siti Nurfadhilah","Nazwa Salsabila","Pradenda Abdul Hadi","Putri Nopela","Rafly Triwardhana","Rayhan Adilla Nugroho","Rifat Arvan Kurniawan","Rivaldo Ghafaro Muqit","Rizky Aldiansyah","Rizky Dwi Anugrah","Safa Haura Nadhifah","Salma Tresna Tiana","Sintia Puspa Lestari","Tania Nur Febriani","Yafie Ukail Bakti Siregar","Zidan Satriani Putra Aradea"],"XII-F4":["Aldyo Rajieb Putra P.","Andhika Hendaputra","Aryasatya Fauza'dhom Poerdianto Soeseno","Azka Dhiya Dhafina","Balqis Aulia Syah Putri","Cahaya Ramadani Salsabila","Davin Rasya Pratama","Deandra Keefa Beirlian","Devran Kusuma Pranaya","Dinar Naifah Hasna","Dinda Sri Handini","Fayla Aunur Mazaya","Fiqri Aghan Qadlaika","Hafizh Dzaky Nugraha","Ihsan Mikaseva Ramadhan","Innayah Dinda Kirani","Karisya Raudhatul Janah","Manda Nur Ramadhani","Masyhur Alaydrous","Medina Lusitadewi","Muhamad Aziz Abdillah","Muhamad Fadly","Muhammad Rafan Keandra","Muhammad Yaasiin Pratama","Nadhifa Tsaniyatul Haq","Najmah Salsabila Lirabbiha","Nandana Zahrandaru Mahawira","Nayla Ramandhinya","Nindia Aulia Zhafirah","Rajendra Kaysan Faiz Mujtaba","Rave Prana Arnoise","Riana Nur Azizah","Roffy Ramadhani Firdaus","Saarah Shafinatul Aima Utari","Shafira Kirana Arditha","Syifa Aulia Zulaika"],"XII-F6":["Aditya Dwi Chandra","Aditya Muhamad Rizky","Aghnitia Dwi Lestarie","Alecia Putri","Alissya Rahmanea Azzahra","Andini Nur Zaahrah","Anindya Vicia Ramadhani","Asky Aditya Putra Pratama","Calista Dinda Khairunisa Putri","Diin Qoyyim Haniifan","Fabio Attala Ramadhan Santoso","Fadlan Ramadhan Edyana","Fariq Arviansyah","Hafidz Kiyaan Mugista","Hafizh Akbar Prasetya","Halabi Aznan Ghazali","Hasya Aulia Fatharrani","Jibrila Hanifa Fitria","Kalea Nalani Suherman","Latisha Ratu Amabell","Marcello Agustinus Triprasetyo Berutu","Mario Muhammad Rabbani","Mochamad Bhadra Nayaka Raditya","Mochammad Iqbal Mufid Rabbani","Nazquilla Arzhellita Avrillia","Puspita Dewi","Qinthara Ammara Kanya","Radith Sidik Hoerudin","Refal Afandi Juliansyah Hidayat","Rifallia Daydini Putri","Rizki Putra Yanuarsyah","Sabrina Wafiq Azizah","Satria Andhika Wardani","Sephira Noviardini","Syahra Amelia Putri","Zaskia Ainur Rahima"],"XII-F8":["Abdurrahman Nafis Al Farisi","Ahmad Fathir Azmi","Andini Reski Tania","Asep Muhammad Ghery Supardan","Asyifa Maulidza Ghazira","Athila Galen Aldiano","Cantika Tri Lestari","Celsy Nur Yolanda","Claudya Ayu Ningrat","Dhiaz Revan Kurniawan","Erni Lastari","Farid Qoyyum Yunaidi","Grestha Raja Pratama","Hafizah Khayyirah Lubna","Hafsa Abigaile Mcarthur","Kanaya Azzahra","Keyra Luna Yuriady","Khumaira Adzkia Raudhatul Jannah","Maliq Akbar","Mas Adithya Radja Pratamadipura","Mega Guntari Rahmadhani","Mochamad Anandika Arwi","Mochammad Arganta Pramudya","Mochammad Reinaldo Alfathir Refranz","Muhammad Athalla Syach Ghaizan","Muhammad Raka Azka Surya","Muhammad Zaenal Muttaqin","Nabil Ridho Prasetya","Nayshilla Dwining Tias Oktora","Nazla Khoirunnisa","Prabu Bintang Tri Mulyana","Rachel Maharani Putri Kurnia","Rossa Pebrianti","Violeta Melati","Zahwa Aulia Annisa","Zibal Sauman Hidayat"]};
 const KELAS=["XII-F1","XII-F4","XII-F6","XII-F8"];
 const MISI={
  m1:{judul:"Misi 1 – Audit Listrik Rumahku",jenis:"Perbaikan",warna:["#dbeafe","#1e40af"],
@@ -121,19 +122,31 @@ const backBtn='<button class="back" id="bk" aria-label="Kembali"><svg width="22"
 const foot='<div class="foot"><a href="index.html">Halaman latihan PSAS</a> · SMA Kartika XIX-1 Bandung</div>';
 
 function scrMasuk(){
+ const L=DAFTAR[S.kelas]||[];
  return '<div class="pad" style="padding-top:44px"><div style="display:flex;flex-direction:column;gap:8px"><div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/><path d="M8 11h4"/></svg></div>'+
  '<h1>Misi Perbaikan PSAS</h1><p class="mut">Informatika Kelas XII · SMA Kartika XIX-1 Bandung</p></div>'+
- '<div class="lbl">Kelas<div class="grid4">'+KELAS.map(k=>'<button class="chip'+(S.kelas===k?" on":"")+'" data-k="'+k+'">'+k+'</button>').join("")+'</div></div>'+
- '<label class="lbl">Nama lengkap<input class="inp" id="nm" autocomplete="name" value="'+esc(S.nama)+'" placeholder="Sesuai daftar kelas"></label>'+
- '<label class="lbl" style="max-width:160px">No. absen<input class="inp" id="ab" inputmode="numeric" value="'+esc(S.absen)+'"></label>'+
+ '<div class="lbl">1. Pilih kelas<div class="grid4">'+KELAS.map(k=>'<button class="chip'+(S.kelas===k?" on":"")+'" data-k="'+k+'">'+k+'</button>').join("")+'</div></div>'+
+ (S.kelas?
+ '<label class="lbl" style="max-width:160px">2. Ketik no. absen<input class="inp" id="ab" inputmode="numeric" maxlength="2" value="'+esc(S.absen)+'" placeholder="1–'+L.length+'"></label>'+
+ '<label class="lbl">Nama (terisi otomatis, atau pilih dari daftar)<select class="inp" id="nm"><option value="">— pilih namamu —</option>'+
+  L.map((n,i)=>'<option value="'+(i+1)+'"'+(String(i+1)===S.absen?" selected":"")+'>'+(i+1)+'. '+esc(n)+'</option>').join("")+'</select></label>'+
+ '<p class="mut" id="cek" style="font-size:14px"></p>'
+ :'<p class="mut" style="font-size:14px">Setelah memilih kelas, daftar nama kelasmu akan muncul.</p>')+
  '<p class="err" id="er"></p><button class="pri" id="go">Masuk</button></div>'+foot;}
 function bindMasuk(){
- document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.nama=$("nm").value;S.absen=$("ab").value;set({kelas:b.dataset.k});});
- $("go").onclick=()=>{const n=$("nm").value.trim(),a=$("ab").value.trim();
+ document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(b.dataset.k!==S.kelas)set({kelas:b.dataset.k,absen:"",nama:""});});
+ const L=DAFTAR[S.kelas]||[];
+ const info=()=>{const a=$("ab")?$("ab").value.trim():"";const n=L[+a-1];
+  if($("cek"))$("cek").innerHTML=n?'Kamu: <b>'+esc(n)+'</b> · '+esc(S.kelas)+' · absen '+(+a)+'. Pastikan benar.':"";};
+ if($("ab")){
+  $("ab").oninput=()=>{const a=$("ab").value.replace(/\D/g,"");$("ab").value=a;$("nm").value=(+a>=1&&+a<=L.length)?String(+a):"";$("er").textContent="";info();};
+  $("nm").onchange=()=>{$("ab").value=$("nm").value;$("er").textContent="";info();};
+  info();}
+ $("go").onclick=()=>{
   if(!S.kelas){$("er").textContent="Pilih kelasmu dulu.";return;}
-  if(n.length<3){$("er").textContent="Tulis nama lengkapmu.";return;}
-  if(!/^\d{1,2}$/.test(a)||+a<1||+a>40){$("er").textContent="No. absen harus angka 1–40.";return;}
-  set({nama:n,absen:a,scr:"beranda"});};}
+  const a=+$("ab").value.trim(),n=L[a-1];
+  if(!n){$("er").textContent="No. absen harus angka 1–"+L.length+".";return;}
+  set({nama:n,absen:String(a),scr:"beranda"});};}
 
 function scrBeranda(){
  const card=k=>{const m=MISI[k],n=m.bukti.filter((_,i)=>S.cek[k+i]).length,pilih=S.misi===k;
