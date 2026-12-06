@@ -65,6 +65,35 @@ table.rb{width:100%;border-collapse:collapse;font-size:13px}
 table.rb td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
 table.rb td:first-child{font-weight:700;width:38%}
 details summary{cursor:pointer;font-weight:700;font-size:15px}
+
+/* ---- gerak ala iOS ---- */
+html{-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:root{--spring:cubic-bezier(.32,.72,0,1)}
+.scr{will-change:transform,opacity}
+.in-fwd{animation:pushIn .5s var(--spring) both}
+.in-back{animation:popIn .5s var(--spring) both}
+.in-fade{animation:fadeIn .45s ease both}
+@keyframes pushIn{from{transform:translateX(34%);opacity:0}to{transform:none;opacity:1}}
+@keyframes popIn{from{transform:translateX(-26%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.rise{animation:rise .55s var(--spring) both;animation-delay:calc(var(--i,0)*45ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.misi,.ck,.chip,.pri,.sec,.back,.gm,.wa{transition:transform .25s var(--spring),box-shadow .25s ease,background-color .2s ease,border-color .2s ease}
+.misi:active,.ck:active,.chip:active,.pri:active,.sec:active,.back:active{transform:scale(.97)}
+@media (hover:hover){.misi:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.08)}.chip:hover,.sec:hover{border-color:var(--t)}.pri:hover{filter:brightness(1.06)}}
+.top{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:box-shadow .2s ease,border-color .2s ease;border-bottom-color:transparent}
+.top.scrolled{border-bottom-color:rgba(15,23,42,.08);box-shadow:0 1px 0 rgba(15,23,42,.04)}
+.hero{position:relative;overflow:hidden}
+.hero>*{will-change:transform,opacity}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);transform:translateY(var(--py,0px))}
+.ck .box{transition:transform .3s var(--spring),background-color .2s ease,border-color .2s ease}
+.ck .box.tickA{animation:tick .4s var(--spring)}
+@keyframes tick{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .6s var(--spring)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+#hs>*{animation:rise .5s var(--spring) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -182,6 +211,9 @@ function bindBeranda(){
 async function perbId(k,a,nisn){const e=new TextEncoder();const km=await crypto.subtle.importKey("raw",e.encode(String(nisn).replace(/\D/g,"").replace(/^0+/,"")),"PBKDF2",false,["deriveBits"]);
  const x=await crypto.subtle.deriveBits({name:"PBKDF2",salt:e.encode("perbaikan|"+k+"|"+(+a)),iterations:20000,hash:"SHA-256"},km,128);
  return Array.from(new Uint8Array(x)).map(v=>v.toString(16).padStart(2,"0")).join("");}
+function hitungNaik(){const e=$("nb");if(!e)return;const A=+e.dataset.a,B=+e.dataset.b,dec=(String(B).split(".")[1]||"").length;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||isNaN(A)||isNaN(B)){e.textContent=e.dataset.b;return;}
+ const t0=performance.now()+350,D=1300;const f=n=>{const k=Math.min(1,Math.max(0,(n-t0)/D)),v=A+(B-A)*(1-Math.pow(1-k,3));e.textContent=k>=1?e.dataset.b:v.toFixed(dec);if(k<1)requestAnimationFrame(f);else e.classList.add("pop");};requestAnimationFrame(f);}
 async function lihatHasil(){
  const nisn=$("nisn").value.replace(/\D/g,""),o=$("hs");
  if(nisn.length<6){o.innerHTML='<p class="err">Tulis NISN-mu dengan benar.</p>';return;}
@@ -192,8 +224,9 @@ async function lihatHasil(){
   const naik=(x.b!=null&&x.a!=null)?Math.round((x.b-x.a)*100)/100:null;
   o.innerHTML=(x.s==="Terverifikasi"?'<div class="ok">✓ Kirimanmu sudah diperiksa dan diterima. Kerja bagus!</div>':'<div class="ok" style="background:#fef3c7;color:#92400e">Kirimanmu perlu dilengkapi. Baca catatan guru di bawah, lalu kirim ulang ya.</div>')+
    (x.t?'<p style="margin:10px 0 0;font-size:14px">Tugas: <b>'+esc(x.t)+'</b></p>':'')+
-   (x.b!=null?'<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 4px"><div style="text-align:center"><small class="mut">Nilai PSAS</small><div style="font-size:26px;font-weight:800;color:var(--mut)">'+esc(x.a)+'</div></div><div style="font-size:22px;color:var(--mut)">→</div><div style="text-align:center"><small class="mut">Nilai baru</small><div style="font-size:34px;font-weight:800;color:var(--t)">'+esc(x.b)+'</div></div></div>'+(naik>0?'<p style="text-align:center;margin:0;font-weight:700;color:var(--t)">Naik '+naik+' poin 🎉</p>':''):'')+
+   (x.b!=null?'<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 4px"><div style="text-align:center"><small class="mut">Nilai PSAS</small><div style="font-size:26px;font-weight:800;color:var(--mut)">'+esc(x.a)+'</div></div><div style="font-size:22px;color:var(--mut)">→</div><div style="text-align:center"><small class="mut">Nilai baru</small><div id="nb" data-a="'+esc(x.a)+'" data-b="'+esc(x.b)+'" style="font-size:34px;font-weight:800;color:var(--t);font-variant-numeric:tabular-nums">'+esc(x.a)+'</div></div></div>'+(naik>0?'<p style="text-align:center;margin:0;font-weight:700;color:var(--t)">Naik '+naik+' poin 🎉</p>':''):'')+
    (x.c?'<p style="margin:10px 0 0;font-size:14px;line-height:1.5">Catatan guru: '+esc(x.c)+'</p>':'');
+  hitungNaik();
  }catch(e){o.innerHTML='<p class="err">Gagal memuat. Periksa internetmu lalu coba lagi.</p>';}}
 function scrMisi(){
  const k=S.misi,m=MISI[k],n=m.bukti.filter((_,i)=>S.cek[k+i]).length;
@@ -207,7 +240,7 @@ function scrMisi(){
  '<button class="pri" id="lanjut"'+(n<m.bukti.length?" disabled":"")+'>'+(n<m.bukti.length?"Siapkan semua bukti dulu":"Lanjut ke pengiriman")+'</button></div>'+foot;}
 function bindMisi(){
  $("bk").onclick=()=>set({scr:"beranda"});
- document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const id=S.misi+b.dataset.c;S.cek[id]=!S.cek[id];save();render();});
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c,id=S.misi+c;S.cek[id]=!S.cek[id];save();render();const x=document.querySelector('[data-c="'+c+'"] .box');if(x&&S.cek[id])x.classList.add("tickA");});
  $("lanjut").onclick=()=>set({scr:"kirim"});}
 
 function pesan(){
@@ -242,7 +275,16 @@ function render(){
  if(S.scr!=="masuk"&&!(S.nama&&S.kelas&&S.absen))S.scr="masuk";
  if((S.scr==="misi"||S.scr==="kirim")&&!MISI[S.misi])S.scr="beranda";
  const v={masuk:[scrMasuk,bindMasuk],beranda:[scrBeranda,bindBeranda],misi:[scrMisi,bindMisi],kirim:[scrKirim,bindKirim]}[S.scr];
- $("app").innerHTML=(PRATINJAU?'<div style="background:#b45309;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:7px">Mode pratinjau guru · tidak tersimpan</div>':"")+v[0]();v[1]();}
+ const anim=PREV===null?"in-fade":(PREV===S.scr?"":(ORD[S.scr]>ORD[PREV]?"in-fwd":"in-back"));PREV=S.scr;
+ $("app").innerHTML=(PRATINJAU?'<div style="background:#b45309;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:7px">Mode pratinjau guru · tidak tersimpan</div>':"")+'<div class="scr '+anim+'">'+v[0]()+'</div>';v[1]();
+ const sc=document.querySelector(".scr");if(anim){sc.addEventListener("animationend",()=>sc.classList.remove(anim),{once:true});
+  let i=0;document.querySelectorAll(".scr .float, .scr > .pad > *").forEach(el=>{el.classList.add("rise");el.style.setProperty("--i",i++);});}
+ onScroll();}
+const ORD={masuk:0,beranda:1,misi:2,kirim:3};let PREV=null;
+function onScroll(){const y=Math.max(0,window.scrollY),hero=document.querySelector(".hero"),top=document.querySelector(".top");
+ if(top)top.classList.toggle("scrolled",y>4);
+ if(hero&&y<400){hero.style.setProperty("--py",(y*0.5)+"px");hero.querySelectorAll(":scope>*").forEach(c=>{c.style.transform="translateY("+(y*0.35)+"px)";c.style.opacity=String(Math.max(0,1-y/150));});}}
+addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
 render();
 </script>
 </body>
