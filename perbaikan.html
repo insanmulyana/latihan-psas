@@ -161,19 +161,36 @@ function scrBeranda(){
   ["2","Data dicatat sendiri dan <b>ditulis tangan</b>. Setiap foto bukti menampilkan kertas bertuliskan <b>nama, kelas, dan tanggal</b>."],
   ["3","Kirim <b>voice note 2–3 menit</b> dengan suaramu: apa yang kamu lakukan, materi informatika apa yang kamu pakai, dan apa yang sekarang kamu pahami."],
   ["4","Boleh bertanya ke AI untuk memahami materi, asal ditulis \"Saya memakai AI untuk …\". Data, foto, dan suara harus milikmu sendiri."],
-  ["5","Kirim lewat <b>Gmail</b> atau <b>WhatsApp</b> dari halaman ini. Setelah itu guru akan memanggilmu untuk verifikasi lisan ±5 menit."]]
+  ["5","Kirim lewat <b>Gmail</b> atau <b>WhatsApp</b> dari halaman ini. Guru akan memeriksa kirimanmu, lalu <b>hasil dan nilai barumu</b> bisa kamu lihat di bagian <b>Hasil perbaikanku</b> di bawah."]]
  .map(r=>'<div class="rule"><i>'+r[0]+'</i><span>'+r[1]+'</span></div>').join("")+
- '<details><summary>Cara dinilai</summary><table class="rb"><tr><td>Data asli</td><td>Dicatat sendiri, ditulis tangan, foto berlabel</td></tr><tr><td>Kaitan materi</td><td>Konsep informatika dipakai tepat</td></tr><tr><td>Penalaran</td><td>Kesimpulan sesuai data</td></tr><tr><td>Penjelasan lisan</td><td>Menjelaskan dengan kata sendiri</td></tr></table>'+
+ '<details><summary>Cara dinilai</summary><table class="rb"><tr><td>Data asli</td><td>Dicatat sendiri, ditulis tangan, foto berlabel</td></tr><tr><td>Kaitan materi</td><td>Konsep informatika dipakai tepat</td></tr><tr><td>Penalaran</td><td>Kesimpulan sesuai data</td></tr><tr><td>Penjelasan</td><td>Voice note menjelaskan dengan kata sendiri</td></tr></table>'+
  '</details></div>'+
  '<div class="pad"><b style="font-size:15px">Perbaikan – pilih salah satu</b>'+card("m1")+card("m2")+
  '<b style="font-size:15px;margin-top:6px">Penambahan Nilai – khusus yang sudah tuntas</b>'+card("pg")+
+ '<div class="card" id="hasil"><b style="font-size:16px">Hasil perbaikanku</b><span class="mut" style="font-size:14px">Setelah kirimanmu diperiksa guru, status dan nilai barumu muncul di sini. Masukkan NISN-mu untuk melihatnya.</span>'+
+ '<input class="inp" id="nisn" inputmode="numeric" maxlength="10" placeholder="NISN (10 angka)"><button class="sec" id="lihat">Lihat hasil</button><div id="hs"></div></div>'+
  '<button class="sec" id="out" style="height:44px;font-size:14px;border-color:#d4d9e0;color:var(--mut)">Bukan '+esc(S.nama.split(" ")[0])+'? Ganti akun</button></div>'+foot;}
 function bindBeranda(){
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const k=b.dataset.m;
   if(S.misi&&S.misi!==k&&S.terkirim){if(!confirm("Kamu sudah mengirim "+MISI[S.misi].judul+". Tetap buka tugas lain?"))return;}
   set({misi:k,scr:"misi"});});
+ $("lihat").onclick=lihatHasil;
  $("out").onclick=()=>{if(confirm("Keluar dan hapus data di HP ini?")){localStorage.removeItem(KEY);S={scr:"masuk",nama:"",kelas:"",absen:"",misi:"",cek:{},ai:"",terkirim:""};render();}};}
 
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function lihatHasil(){
+ const nisn=$("nisn").value.replace(/\D/g,""),o=$("hs");
+ if(nisn.length<6){o.innerHTML='<p class="err">Tulis NISN-mu dengan benar.</p>';return;}
+ o.innerHTML='<p class="mut">Memuat…</p>';
+ try{const r=await fetch("hasil-perbaikan.json?v="+Date.now(),{cache:"no-store"});const D=await r.json();
+  const x=D[await sha(S.kelas+"|"+(+S.absen)+"|"+nisn)];
+  if(!x){o.innerHTML='<div class="rule"><i>…</i><span>Belum ada hasil. Kirimanmu mungkin belum diperiksa, atau NISN yang kamu tulis belum tepat. Cek lagi nanti ya.</span></div>';return;}
+  const naik=(x.b!=null&&x.a!=null)?Math.round((x.b-x.a)*100)/100:null;
+  o.innerHTML=(x.s==="Terverifikasi"?'<div class="ok">✓ Kirimanmu sudah diperiksa dan diterima. Kerja bagus!</div>':'<div class="ok" style="background:#fef3c7;color:#92400e">'+esc(x.s)+'</div>')+
+   (x.t?'<p style="margin:10px 0 0;font-size:14px">Tugas: <b>'+esc(x.t)+'</b></p>':'')+
+   (x.b!=null?'<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 4px"><div style="text-align:center"><small class="mut">Nilai PSAS</small><div style="font-size:26px;font-weight:800;color:var(--mut)">'+esc(x.a)+'</div></div><div style="font-size:22px;color:var(--mut)">→</div><div style="text-align:center"><small class="mut">Nilai baru</small><div style="font-size:34px;font-weight:800;color:var(--t)">'+esc(x.b)+'</div></div></div>'+(naik>0?'<p style="text-align:center;margin:0;font-weight:700;color:var(--t)">Naik '+naik+' poin 🎉</p>':''):'')+
+   (x.c?'<p style="margin:10px 0 0;font-size:14px;line-height:1.5">Catatan guru: '+esc(x.c)+'</p>':'');
+ }catch(e){o.innerHTML='<p class="err">Gagal memuat. Periksa internetmu lalu coba lagi.</p>';}}
 function scrMisi(){
  const k=S.misi,m=MISI[k],n=m.bukti.filter((_,i)=>S.cek[k+i]).length;
  return '<div class="top">'+backBtn+'<b>'+m.judul+'</b></div><div class="pad">'+
