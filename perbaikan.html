@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi Perbaikan PSAS – Informatika XII</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#0f766e;--ts:#e6f4f1;--ink:#0f172a;--mut:#5b6473;--line:#e3e7ec;--bg:#f4f6f8}
+*{box-sizing:border-box}
+body{margin:0;background:#d9dee5;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+#app{width:100%;max-width:440px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
+.pad{padding:24px 20px;display:flex;flex-direction:column;gap:18px}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--t);display:flex;align-items:center;justify-content:center}
+h1{margin:6px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.mut{color:var(--mut);font-size:14px;margin:0}
+.lbl{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:8px}
+.inp{height:48px;border:1px solid #d4d9e0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;width:100%}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chip{height:46px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid #d4d9e0;background:#fff;color:var(--ink)}
+.chip.on{border:2px solid var(--t);background:var(--ts);color:var(--t)}
+.pri{height:54px;border:0;border-radius:14px;background:var(--t);color:#fff;font-size:16px;font-weight:700;width:100%}
+.pri:disabled{background:#9fb5b2}
+.sec{height:50px;border:1px solid var(--t);border-radius:14px;background:#fff;color:var(--t);font-size:15px;font-weight:700;width:100%}
+.err{color:#b42318;font-size:14px;font-weight:600;min-height:1em;margin:0}
+.hero{background:var(--t);color:#fff;padding:26px 20px 60px;display:flex;flex-direction:column;gap:4px}
+.hero small{color:#ccebe6;font-size:14px}
+.hero b{font-size:22px;font-weight:800}
+.card{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.float{margin:-40px 16px 0;box-shadow:0 6px 20px rgba(15,23,42,.08);border:0}
+.rule{display:flex;gap:10px;font-size:14px;line-height:1.5}
+.rule i{font-style:normal;flex:none;width:24px;height:24px;border-radius:99px;background:var(--ts);color:var(--t);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.misi{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left;width:100%}
+.misi .ic{width:46px;height:46px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.misi b{display:block;font-size:16px;color:var(--ink)}
+.misi span{font-size:13px;color:var(--mut)}
+.tag{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.top{display:flex;align-items:center;gap:8px;padding:14px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.back{width:44px;height:44px;border:0;background:transparent;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.top b{font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--ts);color:#0f5f58}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+ol.steps li{counter-increment:s;display:flex;gap:12px;font-size:15px;line-height:1.55}
+ol.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:99px;background:var(--t);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+code{background:#0f172a;color:#e2f3ef;padding:2px 6px;border-radius:6px;font-size:13px}
+.ck{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;font-size:14.5px;width:100%;color:var(--ink)}
+.ck .box{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid #b9c1cb;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.ck.on{border-color:#9fd3c9;background:#f3faf8}
+.ck.on .box{background:var(--t);border-color:var(--t)}
+.bar{height:8px;background:#e8ecef;border-radius:99px;overflow:hidden}
+.bar div{height:100%;background:var(--t);border-radius:99px;transition:width .2s}
+textarea{border:1px solid #d4d9e0;border-radius:12px;padding:12px;font-size:15px;width:100%;resize:vertical}
+.ok{background:#e8f6ec;color:#14532d;border-radius:14px;padding:14px;font-size:14px;font-weight:600;line-height:1.5}
+.warn{background:#fdf3e7;color:#5a2d06;border-radius:14px;padding:14px;font-size:14px;line-height:1.5}
+.btnrow{display:flex;flex-direction:column;gap:10px}
+.gm{background:#c5221f}.wa{background:#128c4b}
+.foot{text-align:center;font-size:13px;color:var(--mut);padding:8px 0 24px}
+.foot a{color:var(--t)}
+table.rb{width:100%;border-collapse:collapse;font-size:13px}
+table.rb td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+table.rb td:first-child{font-weight:700;width:38%}
+details summary{cursor:pointer;font-weight:700;font-size:15px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+const EMAIL="insanmulyana@gmail.com";
+const KELAS=["XII-F1","XII-F4","XII-F6","XII-F8"];
+const MISI={
+ m1:{judul:"Misi 1 – Audit Listrik Rumahku",jenis:"Perbaikan",warna:["#dbeafe","#1e40af"],
+  ringkas:"Ukur pemakaian listrik rumahmu, lalu rancang aturan otomatis untuk menghemat.",
+  pills:["Percabangan & ambang","Kasus uji","Analisis data","SDGs 7 & 13","1 hari"],
+  langkah:["Dalam satu hari, catat angka meteran listrik (sisa kWh token, atau angka kWh pada meteran pascabayar) pada <b>pagi, siang, sore, dan malam</b> di tabel tulis tangan: jam, angka, dan kegiatan di rumah saat itu.",
+   "Hitung pemakaian di setiap rentang waktu (pagi–siang, siang–sore, sore–malam) dan totalnya. Tandai rentang paling boros dan tulis dugaan penyebabnya.",
+   "Pilih satu alat di rumah (lampu teras, kipas, pompa air, pengisi daya) dan rancang aturan otomatisnya dalam pseudocode dengan ambang. Contoh: <code>jika cahaya &lt; 300 DAN ada_orang maka nyalakan lampu selain itu matikan lampu</code>",
+   "Buat <b>3 kasus uji</b> untuk aturanmu: satu data normal, satu data tepat di batas ambang, satu data tidak valid. Tulis hasil yang diharapkan untuk tiap kasus.",
+   "Tulis usulan penghematan dan perkiraan kWh serta rupiah yang bisa dihemat dalam sebulan. Pakai harga per kWh dari struk token atau tagihan rumahmu."],
+  bukti:["Foto tabel catatan meteran 4 kali dalam sehari (tulis tangan)","2 foto meteran listrik dengan kertas nama, kelas, dan tanggal","Lembar perhitungan pemakaian dan rentang waktu paling boros","Pseudocode aturan otomatis dan 3 kasus uji","Voice note 2–3 menit"]},
+ m2:{judul:"Misi 2 – Teknologi 4.0 di Sekitarku",jenis:"Perbaikan",warna:["#ccfbf1","#115e59"],
+  ringkas:"Telusuri teknologi yang dipakai keluargamu, lalu susun aturan aman memakai AI.",
+  pills:["IoT, cloud, big data, AI","Alur data","Etika AI","SDGs 9 & 11","1 hari"],
+  langkah:["Pada hari kamu mengerjakan misi ini, catat setiap teknologi digital yang kamu dan keluargamu pakai dari bangun sampai tidur, <b>minimal 10</b>, lengkap dengan jam dan kegunaannya.",
+   "Kelompokkan tiap teknologi ke pilar IoT, cloud computing, big data, atau AI (boleh lebih dari satu), dengan alasan singkat.",
+   "Pilih satu aplikasi yang paling sering dipakai (ojek daring, peta, belanja daring, atau video). Gambar <b>alur datanya</b> dengan tangan: data dikumpulkan dari mana → disimpan di mana → diolah untuk mencari pola apa → apa yang diprediksi atau direkomendasikan → apa yang kamu lihat di layar.",
+   "Wawancarai satu anggota keluarga selama sekitar 5 menit: aplikasi atau AI apa yang ia pakai, manfaatnya, dan kekhawatirannya. Tulis <b>3 peluang dan 3 tantangan</b> dari jawabannya.",
+   "Susun <b>5 aturan aman memakai AI</b> untuk keluargamu, tempel di rumah, lalu foto."],
+  bukti:["Foto catatan teknologi satu hari (tulis tangan) beserta pengelompokan pilarnya","Foto diagram alur data satu aplikasi","Catatan wawancara: 3 peluang dan 3 tantangan","Foto 5 aturan aman yang sudah ditempel, dengan kertas nama, kelas, dan tanggal","Voice note 2–3 menit"]},
+ pg:{judul:"Pengayaan – Solusi 4.0 untuk Lingkunganku",jenis:"Pengayaan",warna:["#fef3c7","#92400e"],
+  ringkas:"Khusus yang sudah tuntas. Rancang solusi teknologi untuk masalah nyata di sekitar rumah.",
+  pills:["Empat pilar 4.0","Pseudocode & kasus uji","Etika AI","SDGs 11/12/13","1 hari"],
+  langkah:["Temukan satu masalah nyata di sekitar rumah: genangan cileuncang, sampah menumpuk, kemacetan, lampu jalan mati, atau yang lain. Ambil 2 foto dengan kertas nama, kelas, dan tanggal.",
+   "Kumpulkan data sederhana dalam satu hari pada tiga waktu (pagi, siang, sore), misalnya jumlah kendaraan yang lewat dalam 10 menit, atau banyaknya sampah di satu titik.",
+   "Rancang solusinya dengan empat pilar: sensor apa yang dipasang (IoT), data disimpan di mana (cloud), pola apa yang dicari (big data), apa yang diprediksi (AI), dan aksi apa yang terjadi. Gambar alurnya.",
+   "Tulis pseudocode untuk satu aturan inti dengan ambang, beserta 3 kasus uji (normal, batas, tidak valid).",
+   "Buat satu halaman poster (tulis tangan atau digital) dan voice note <b>3 menit</b>. Sebutkan juga satu tantangan etika atau privasi dari solusimu dan cara mengatasinya."],
+  bukti:["2 foto masalah dengan kertas nama, kelas, dan tanggal","Foto tabel data tiga waktu dalam satu hari (tulis tangan)","Diagram alur solusi, pseudocode, dan 3 kasus uji","Poster satu halaman","Voice note 3 menit"]}
+};
+const IC={
+ m1:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ m2:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/>',
+ pg:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>'};
+const KEY="perbaikan_psas_xii";
+let S=Object.assign({scr:"masuk",nama:"",kelas:"",absen:"",misi:"",cek:{},ai:"",terkirim:""},load());
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function set(o){Object.assign(S,o);save();render();window.scrollTo(0,0);}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const $=id=>document.getElementById(id);
+const backBtn='<button class="back" id="bk" aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>';
+const foot='<div class="foot"><a href="index.html">Halaman latihan PSAS</a> · SMA Kartika XIX-1 Bandung</div>';
+
+function scrMasuk(){
+ return '<div class="pad" style="padding-top:44px"><div style="display:flex;flex-direction:column;gap:8px"><div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/><path d="M8 11h4"/></svg></div>'+
+ '<h1>Misi Perbaikan PSAS</h1><p class="mut">Informatika Kelas XII · SMA Kartika XIX-1 Bandung</p></div>'+
+ '<div class="lbl">Kelas<div class="grid4">'+KELAS.map(k=>'<button class="chip'+(S.kelas===k?" on":"")+'" data-k="'+k+'">'+k+'</button>').join("")+'</div></div>'+
+ '<label class="lbl">Nama lengkap<input class="inp" id="nm" autocomplete="name" value="'+esc(S.nama)+'" placeholder="Sesuai daftar kelas"></label>'+
+ '<label class="lbl" style="max-width:160px">No. absen<input class="inp" id="ab" inputmode="numeric" value="'+esc(S.absen)+'"></label>'+
+ '<p class="err" id="er"></p><button class="pri" id="go">Masuk</button></div>'+foot;}
+function bindMasuk(){
+ document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.nama=$("nm").value;S.absen=$("ab").value;set({kelas:b.dataset.k});});
+ $("go").onclick=()=>{const n=$("nm").value.trim(),a=$("ab").value.trim();
+  if(!S.kelas){$("er").textContent="Pilih kelasmu dulu.";return;}
+  if(n.length<3){$("er").textContent="Tulis nama lengkapmu.";return;}
+  if(!/^\d{1,2}$/.test(a)||+a<1||+a>40){$("er").textContent="No. absen harus angka 1–40.";return;}
+  set({nama:n,absen:a,scr:"beranda"});};}
+
+function scrBeranda(){
+ const card=k=>{const m=MISI[k],n=m.bukti.filter((_,i)=>S.cek[k+i]).length,pilih=S.misi===k;
+  return '<button class="misi" data-m="'+k+'" style="'+(pilih?"border:2px solid var(--t)":"")+'"><span class="ic" style="background:'+m.warna[0]+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="'+m.warna[1]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg></span>'+
+  '<span style="flex:1"><b>'+m.judul+'</b><span>'+m.ringkas+'</span></span>'+
+  '<span class="tag" style="background:'+(pilih?"var(--t)":m.warna[0])+';color:'+(pilih?"#fff":m.warna[1])+'">'+(pilih?(S.terkirim===k?"Terkirim":n+"/5"):m.jenis)+'</span></button>';};
+ return '<div class="hero"><small>'+esc(S.kelas)+' · absen '+esc(S.absen)+'</small><b>Halo, '+esc(S.nama.split(" ")[0])+'</b></div>'+
+ '<div class="card float"><b style="font-size:16px">Aturan main</b>'+
+ [["1","Pilih <b>salah satu</b> misi dan selesaikan dalam <b>1 hari</b>."],
+  ["2","Data dicatat sendiri dan <b>ditulis tangan</b>. Setiap foto bukti menampilkan kertas bertuliskan <b>nama, kelas, dan tanggal</b>."],
+  ["3","Kirim <b>voice note 2–3 menit</b> dengan suaramu: apa yang kamu lakukan, materi informatika apa yang kamu pakai, dan apa yang sekarang kamu pahami."],
+  ["4","Boleh bertanya ke AI untuk memahami materi, asal ditulis \"Saya memakai AI untuk …\". Data, foto, dan suara harus milikmu sendiri."],
+  ["5","Kirim lewat <b>Gmail</b> atau <b>WhatsApp</b> dari halaman ini. Setelah itu guru akan memanggilmu untuk verifikasi lisan ±5 menit."]]
+ .map(r=>'<div class="rule"><i>'+r[0]+'</i><span>'+r[1]+'</span></div>').join("")+
+ '<details><summary>Cara dinilai</summary><table class="rb"><tr><td>Data asli</td><td>Dicatat sendiri, ditulis tangan, foto berlabel</td></tr><tr><td>Kaitan materi</td><td>Konsep informatika dipakai tepat</td></tr><tr><td>Penalaran</td><td>Kesimpulan sesuai data</td></tr><tr><td>Penjelasan lisan</td><td>Menjelaskan dengan kata sendiri</td></tr></table>'+
+ '<p class="mut" style="font-size:13px;margin-top:8px">Setiap aspek bernilai 1–4. Perbaikan: nilai akhir paling tinggi 78. Pengayaan: nilai bertambah 2, 3, atau 5 poin.</p></details></div>'+
+ '<div class="pad"><b style="font-size:15px">Perbaikan – pilih salah satu</b>'+card("m1")+card("m2")+
+ '<b style="font-size:15px;margin-top:6px">Pengayaan – khusus yang sudah tuntas</b>'+card("pg")+
+ '<button class="sec" id="out" style="height:44px;font-size:14px;border-color:#d4d9e0;color:var(--mut)">Bukan '+esc(S.nama.split(" ")[0])+'? Ganti akun</button></div>'+foot;}
+function bindBeranda(){
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const k=b.dataset.m;
+  if(S.misi&&S.misi!==k&&S.terkirim){if(!confirm("Kamu sudah mengirim "+MISI[S.misi].judul+". Tetap buka misi lain?"))return;}
+  set({misi:k,scr:"misi"});});
+ $("out").onclick=()=>{if(confirm("Keluar dan hapus data di HP ini?")){localStorage.removeItem(KEY);S={scr:"masuk",nama:"",kelas:"",absen:"",misi:"",cek:{},ai:"",terkirim:""};render();}};}
+
+function scrMisi(){
+ const k=S.misi,m=MISI[k],n=m.bukti.filter((_,i)=>S.cek[k+i]).length;
+ return '<div class="top">'+backBtn+'<b>'+m.judul+'</b></div><div class="pad">'+
+ '<p style="margin:0;font-size:15px;line-height:1.55">'+m.ringkas+'</p><div class="pills">'+m.pills.map(p=>'<span class="pill">'+p+'</span>').join("")+'</div>'+
+ '<div class="card"><b style="font-size:16px">Langkah</b><ol class="steps">'+m.langkah.map(l=>'<li><span>'+l+'</span></li>').join("")+'</ol></div>'+
+ '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Yang dikumpulkan</b><span class="mut" style="font-weight:700">'+n+'/'+m.bukti.length+' siap</span></div>'+
+ '<div class="bar"><div style="width:'+(n/m.bukti.length*100)+'%"></div></div>'+
+ m.bukti.map((b,i)=>'<button class="ck'+(S.cek[k+i]?" on":"")+'" data-c="'+i+'"><span class="box">'+(S.cek[k+i]?"✓":"")+'</span><span>'+b+'</span></button>').join("")+
+ '<p class="mut" style="font-size:13px">Centang setiap bukti yang sudah kamu siapkan di HP.</p></div>'+
+ '<button class="pri" id="lanjut"'+(n<m.bukti.length?" disabled":"")+'>'+(n<m.bukti.length?"Siapkan semua bukti dulu":"Lanjut ke pengiriman")+'</button></div>'+foot;}
+function bindMisi(){
+ $("bk").onclick=()=>set({scr:"beranda"});
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const id=S.misi+b.dataset.c;S.cek[id]=!S.cek[id];save();render();});
+ $("lanjut").onclick=()=>set({scr:"kirim"});}
+
+function pesan(){
+ const m=MISI[S.misi];
+ return {subjek:"Perbaikan PSAS Informatika – "+S.kelas+" – "+S.absen+" – "+S.nama,
+  isi:"Assalamu'alaikum Pak, berikut tugas "+m.jenis.toLowerCase()+" PSAS Informatika saya.\n\n"+
+  "Nama: "+S.nama+"\nKelas: "+S.kelas+"\nNo. absen: "+S.absen+"\nMisi: "+m.judul+"\n\n"+
+  "Bukti terlampir:\n"+m.bukti.map((b,i)=>(i+1)+". "+b).join("\n")+"\n\n"+
+  "Pemakaian AI: "+(S.ai.trim()?"Saya memakai AI untuk "+S.ai.trim():"Saya tidak memakai AI.")+"\n\nTerima kasih, Pak."};}
+function scrKirim(){
+ const p=pesan();
+ return '<div class="top">'+backBtn+'<b>Kirim ke guru</b></div><div class="pad">'+
+ '<div class="card"><b style="font-size:16px">'+MISI[S.misi].judul+'</b><span class="mut">'+esc(S.nama)+' · '+esc(S.kelas)+' · absen '+esc(S.absen)+'</span></div>'+
+ '<label class="lbl">Pemakaian AI (kosongkan jika tidak memakai)<textarea id="ai" rows="3" placeholder="Saya memakai AI untuk …">'+esc(S.ai)+'</textarea></label>'+
+ '<div class="warn"><b>Penting:</b> tombol di bawah membuka Gmail atau WhatsApp dengan pesan yang sudah terisi. Setelah itu <b>lampirkan semua foto dan voice note</b>, lalu tekan Kirim di aplikasinya.</div>'+
+ (S.terkirim===S.misi?'<div class="ok">✓ Kamu sudah membuka pengiriman untuk misi ini. Pastikan semua lampiran sudah terkirim.</div>':'')+
+ '<div class="btnrow"><a class="pri gm" id="gm" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="#">Kirim lewat Gmail</a>'+
+ '<a class="pri wa" id="wa" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="#">Kirim lewat WhatsApp</a>'+
+ '<button class="sec" id="cp">Salin isi pesan</button></div>'+
+ '<p class="mut" style="font-size:13px">Gmail: dikirim ke '+EMAIL+'. WhatsApp: pilih kontak guru Informatika setelah aplikasi terbuka. Subjek: <i>'+esc(p.subjek)+'</i></p></div>'+foot;}
+function bindKirim(){
+ $("bk").onclick=()=>{S.ai=$("ai").value;set({scr:"misi"});};
+ $("ai").oninput=e=>{S.ai=e.target.value;save();};
+ $("gm").onclick=e=>{e.preventDefault();const p=pesan();S.terkirim=S.misi;save();
+  location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(p.subjek)+"&body="+encodeURIComponent(p.isi);};
+ $("wa").onclick=e=>{e.preventDefault();const p=pesan();S.terkirim=S.misi;save();
+  location.href="https://wa.me/?text="+encodeURIComponent("*"+p.subjek+"*\n\n"+p.isi);};
+ $("cp").onclick=()=>{const p=pesan();const t=p.subjek+"\n\n"+p.isi;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("cp").textContent="✓ Tersalin";},()=>{prompt("Salin pesan ini:",t);});};}
+
+function render(){
+ if(S.scr!=="masuk"&&!(S.nama&&S.kelas&&S.absen))S.scr="masuk";
+ if((S.scr==="misi"||S.scr==="kirim")&&!MISI[S.misi])S.scr="beranda";
+ const v={masuk:[scrMasuk,bindMasuk],beranda:[scrBeranda,bindBeranda],misi:[scrMisi,bindMisi],kirim:[scrKirim,bindKirim]}[S.scr];
+ $("app").innerHTML=v[0]();v[1]();}
+render();
+</script>
+</body>
+</html>
