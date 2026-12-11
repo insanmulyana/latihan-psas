@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perbaikan Nilai Informatika – Kelas XI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#0f766e;--ts:#e6f4f1;--ink:#0f172a;--mut:#5b6473;--line:#e3e7ec;--bg:#f4f6f8}
+*{box-sizing:border-box}
+body{margin:0;background:#d9dee5;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+#app{width:100%;max-width:440px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
+.pad{padding:24px 20px;display:flex;flex-direction:column;gap:18px}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--t);display:flex;align-items:center;justify-content:center}
+h1{margin:6px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.mut{color:var(--mut);font-size:14px;margin:0}
+.lbl{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:8px}
+.inp{font-family:inherit;color:inherit;height:48px;border:1px solid #d4d9e0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;width:100%}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip{height:46px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid #d4d9e0;background:#fff;color:var(--ink)}
+.chip.on{border:2px solid var(--t);background:var(--ts);color:var(--t)}
+.pri{height:54px;border:0;border-radius:14px;background:var(--t);color:#fff;font-size:16px;font-weight:700;width:100%}
+.pri:disabled{background:#9fb5b2}
+.sec{height:50px;border:1px solid var(--t);border-radius:14px;background:#fff;color:var(--t);font-size:15px;font-weight:700;width:100%}
+.err{color:#b42318;font-size:14px;font-weight:600;min-height:1em;margin:0}
+.hero{background:var(--t);color:#fff;padding:26px 20px 60px;display:flex;flex-direction:column;gap:4px}
+.hero small{color:#ccebe6;font-size:14px}
+.hero b{font-size:22px;font-weight:800}
+.card{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.float{margin:-40px 16px 0;box-shadow:0 6px 20px rgba(15,23,42,.08);border:0}
+.rule{display:flex;gap:10px;font-size:14px;line-height:1.5}
+.rule i{font-style:normal;flex:none;width:24px;height:24px;border-radius:99px;background:var(--ts);color:var(--t);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.misi{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left;width:100%}
+.misi .ic{width:46px;height:46px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.misi b{display:block;font-size:16px;color:var(--ink)}
+.misi span{font-size:13px;color:var(--mut)}
+.tag{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.top{display:flex;align-items:center;gap:8px;padding:14px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.back{width:44px;height:44px;border:0;background:transparent;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.top b{font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--ts);color:#0f5f58}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+ol.steps li{counter-increment:s;display:flex;gap:12px;font-size:15px;line-height:1.55}
+ol.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:99px;background:var(--t);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ex{display:block;margin-top:8px;background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;color:#1e293b}
+code{background:#0f172a;color:#e2f3ef;padding:2px 6px;border-radius:6px;font-size:13px}
+.ck{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;font-size:14.5px;width:100%;color:var(--ink)}
+.ck .box{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid #b9c1cb;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.ck.on{border-color:#9fd3c9;background:#f3faf8}
+.ck.on .box{background:var(--t);border-color:var(--t)}
+.bar{height:8px;background:#e8ecef;border-radius:99px;overflow:hidden}
+.bar div{height:100%;background:var(--t);border-radius:99px;transition:width .2s}
+textarea{border:1px solid #d4d9e0;border-radius:12px;padding:12px;font-size:15px;width:100%;resize:vertical}
+.ok{background:#e8f6ec;color:#14532d;border-radius:14px;padding:14px;font-size:14px;font-weight:600;line-height:1.5}
+.warn{background:#fdf3e7;color:#5a2d06;border-radius:14px;padding:14px;font-size:14px;line-height:1.5}
+.btnrow{display:flex;flex-direction:column;gap:10px}
+.gm{background:#c5221f}.wa{background:#128c4b}
+.foot{text-align:center;font-size:13px;color:var(--mut);padding:8px 0 24px}
+.foot a{color:var(--t)}
+table.rb{width:100%;border-collapse:collapse;font-size:13px}
+table.rb td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+table.rb td:first-child{font-weight:700;width:38%}
+details summary{cursor:pointer;font-weight:700;font-size:15px}
+
+/* ---- gerak ala iOS ---- */
+html{-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:root{--spring:cubic-bezier(.32,.72,0,1)}
+.scr{will-change:transform,opacity}
+.in-fwd{animation:pushIn .72s var(--spring) both}
+.in-back{animation:popIn .72s var(--spring) both}
+.in-fade{animation:fadeIn .65s ease both}
+@keyframes pushIn{from{transform:translateX(34%);opacity:0}to{transform:none;opacity:1}}
+@keyframes popIn{from{transform:translateX(-26%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.rise{animation:rise .8s var(--spring) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.misi,.ck,.chip,.pri,.sec,.back,.gm,.wa{transition:transform .32s var(--spring),box-shadow .32s ease,background-color .28s ease,border-color .28s ease}
+.misi:active,.ck:active,.chip:active,.pri:active,.sec:active,.back:active{transform:scale(.97)}
+@media (hover:hover){.misi:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.08)}.chip:hover,.sec:hover{border-color:var(--t)}.pri:hover{filter:brightness(1.06)}}
+.top{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:box-shadow .2s ease,border-color .2s ease;border-bottom-color:transparent}
+.top.scrolled{border-bottom-color:rgba(15,23,42,.08);box-shadow:0 1px 0 rgba(15,23,42,.04)}
+.hero{position:relative;overflow:hidden}
+.hero>*{will-change:transform,opacity}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);transform:translateY(var(--py,0px))}
+.ck .box{transition:transform .3s var(--spring),background-color .2s ease,border-color .2s ease}
+.ck .box.tickA{animation:tick .5s var(--spring)}
+@keyframes tick{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .75s var(--spring)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+#hs>*{animation:rise .7s var(--spring) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+const EMAIL="insanmulyana@gmail.com";
+const DAFTAR={"XI-F1":["Adzka Eka Arana","Afifah Salsabila Najla Andini","Ahmad Keanu Ardiansyah","Aira Askya Putri","Alan Vikry Heldiansyah",null,null,"Aurel Putri Fortuna","Aurelian Mayshanda",null,null,"Ghiyas Rayhan",null,null,"Jihan Nur Alief",null,null,"Mikha Aulia Rahmadani",null,"Muhammad Dhuha Wijaya Arrauf",null,"Muhammad Fariz Mudzakkir",null,"Mutia Rahmah Amalia",null,"Nazifa Nur Fairy",null,"Novita Ayu Nugraha","Prita Salamadina Laila","Rameyza Haura Khairunnisa","Rasya Rahadiansyah","Syapana Dzarina Rohmawan","Tio Triharta Alamsah",null,null,null],"XI-F2":[null,null,"Ardiraya Barlian Ramadhan","Azzan Marwan Widian","Bilqis Nur Syifa",null,"Cinta Queensha Khairunnisa",null,null,"Hilal Ar'raffii Putra","Indra Hari Satria Jaya",null,"Julia Nur Qholbi","Khayliana Triayu Hutabarat","Laudya Ayu Rahmawati","Lingga Zivana Mediana",null,"Marchel Parulian Nababan","Maydeline","Mei Mei Agnia Fadilah",null,null,"Muhammad Prabu Satria Negara",null,null,"Nur Amelia","Raditya Arya Syafiq",null,"Raysa Amelia",null,null,null,null,null,"Tarina Putri Patuhi",null]};
+const KELAS=["XI-F1", "XI-F2"];
+const MISI={
+ m1:{judul:"Pilihan 1 – Algoritma Antrean di Sekitarku",jenis:"Perbaikan",warna:["#dbeafe","#1e40af"],
+  ringkas:"Amati antrean sungguhan, tulis algoritmanya, lalu bandingkan dua cara mempercepatnya.",
+  pills:["Antrean (FIFO)","Algoritma deskriptif","Papan Keputusan","SDGs 9 & 11","1 hari"],
+  langkah:["Amati satu antrean sungguhan selama ±15 menit: kantin, warung, fotokopi, ATM, SPBU, atau antre kamar mandi di rumah. Di tabel tulis tangan, catat <b>5 orang</b>: urutan datang, jam datang, dan jam selesai dilayani."+
+   '<span class="ex"><b>Contoh tabel:</b><br>Orang 1 · datang 07.02 · selesai 07.04<br>Orang 2 · datang 07.03 · selesai 07.07<br>…lalu hitung lama menunggu tiap orang (selesai − datang).</span>',
+   "Periksa: apakah yang datang lebih dulu juga dilayani lebih dulu? Itulah prinsip <b>antrean (FIFO: First In, First Out)</b>. Tulis apakah antrean yang kamu amati mengikuti FIFO, dan siapa yang paling lama menunggu.",
+   "Tulis <b>algoritma antrean</b> itu dalam kalimat biasa yang bernomor (algoritma deskriptif). Setiap langkah harus jelas dan ada akhirnya."+
+   '<span class="ex"><b>Contoh:</b><br>1. Pembeli datang dan berdiri di barisan paling belakang.<br>2. Penjual melayani orang paling depan.<br>3. Setelah selesai, orang itu keluar dari barisan.<br>4. Ulangi langkah 2–3 sampai barisan kosong.</span>',
+   "Tulis <b>2 cara</b> untuk mempercepat antrean itu, lalu bandingkan dengan <b>Papan Keputusan</b>: beri nilai 1–3 untuk <b>cepat</b>, <b>murah</b>, dan <b>adil</b>. Cara dengan total terbesar adalah pilihanmu."+
+   '<span class="ex"><b>Contoh:</b><br>Cara A – tambah satu kasir: cepat 3, murah 1, adil 3 → total 7<br>Cara B – pesan lewat kertas dulu: cepat 2, murah 3, adil 3 → total 8 → <b>pilih Cara B</b></span>'],
+  bukti:["Foto tabel pengamatan 5 orang (tulis tangan, dengan nama, kelas, dan tanggal)","Catatan: apakah antrean mengikuti FIFO dan siapa yang paling lama menunggu","Algoritma antrean bernomor","Papan Keputusan 2 cara mempercepat antrean","Voice note 2–3 menit"]},
+ m2:{judul:"Pilihan 2 – Rapikan Data Belanja Rumah",jenis:"Perbaikan",warna:["#ccfbf1","#115e59"],
+  ringkas:"Ubah catatan belanja keluarga menjadi tabel yang rapi, lalu temukan data yang berulang.",
+  pills:["Tabel datar","Tabel terhubung & ID","Duplikasi","SDGs 12","1 hari"],
+  langkah:["Kumpulkan catatan belanja keluarga hari ini atau kemarin (struk, catatan, atau tanyakan ke orang tua), <b>minimal 8 barang dari minimal 2 tempat</b>. Tulis tangan sebagai <b>tabel datar</b> dengan kolom: Tempat, Alamat tempat, Barang, Harga."+
+   '<span class="ex"><b>Contoh:</b><br>Warung Bu Ani · Jl. Melati 3 · Telur 1 kg · 28.000<br>Warung Bu Ani · Jl. Melati 3 · Gula 1 kg · 17.000<br>Alfamart · Jl. Riau 10 · Sabun · 5.000</span>',
+   "Lingkari data yang <b>ditulis berulang-ulang</b> (duplikasi), misalnya nama dan alamat warung yang sama. Tulis apa masalahnya kalau alamat warung berubah.",
+   "Pecah tabelmu menjadi <b>2 tabel terhubung</b> yang memakai <b>ID</b>: Tabel Tempat (ID, Nama, Alamat) dan Tabel Belanja (Barang, Harga, ID Tempat)."+
+   '<span class="ex"><b>Contoh:</b><br>Tabel Tempat: T1 · Warung Bu Ani · Jl. Melati 3 &nbsp;|&nbsp; T2 · Alfamart · Jl. Riau 10<br>Tabel Belanja: Telur · 28.000 · T1 &nbsp;|&nbsp; Gula · 17.000 · T1 &nbsp;|&nbsp; Sabun · 5.000 · T2</span>',
+   "Hitung <b>jumlah sel</b> (baris × kolom) tabel datar dan jumlah sel kedua tabel terhubung, lalu bandingkan. Tutup dengan <b>1 barang</b> yang sebenarnya bisa dihemat atau tidak perlu dibeli."+
+   '<span class="ex"><b>Contoh:</b> tabel datar 8 baris × 4 kolom = 32 sel. Tabel Tempat 2 × 3 = 6 sel, Tabel Belanja 8 × 3 = 24 sel, totalnya 30 sel.</span>'],
+  bukti:["Foto tabel datar belanja (tulis tangan, dengan nama, kelas, dan tanggal)","Tabel datar dengan data berulang yang dilingkari","Foto 2 tabel terhubung dengan ID","Perhitungan jumlah sel dan 1 barang yang bisa dihemat","Voice note 2–3 menit"]},
+ pg:{judul:"Aplikasi Mini untuk Masalah Sekitar",jenis:"Penambahan",warna:["#fef3c7","#92400e"],
+  ringkas:"Khusus yang sudah tuntas. Rancang aplikasi sederhana untuk masalah nyata di sekolah atau rumah.",
+  pills:["Analisis kebutuhan","Prompt terstruktur","Tabel Uji Fitur","SDGs 4/11/12","1 hari"],
+  langkah:["Pilih satu masalah nyata: jadwal piket kelas, sampah plastik di kantin, catatan uang kas, atau yang lain. Tulis <b>analisis kebutuhan</b>: siapa penggunanya, apa masalahnya, dan <b>3 fitur</b> yang dibutuhkan."+
+   '<span class="ex"><b>Contoh:</b> Pengguna: bendahara kelas. Masalah: uang kas sering lupa dicatat. Fitur: catat bayar, lihat siapa yang belum bayar, total kas.</span>',
+   "Gambar <b>sketsa satu layar</b> aplikasinya dengan tangan: judul, kolom isian, tombol, dan tempat hasil.",
+   "Tulis <b>prompt terstruktur</b> untuk meminta AI membuatkan aplikasinya, dengan 4 bagian: <b>peran, tugas, konteks, dan format hasil</b>."+
+   '<span class="ex"><b>Contoh:</b> <i>Peran:</i> kamu programmer web. <i>Tugas:</i> buat aplikasi catatan uang kas. <i>Konteks:</i> dipakai bendahara kelas 36 murid, iuran Rp5.000 per minggu. <i>Format:</i> satu file HTML dengan tombol "Simpan".</span>',
+   "Buat <b>Tabel Uji Fitur</b> untuk satu fitur dengan 3 data uji: <b>data normal</b>, <b>data batas</b>, dan <b>data salah</b>. Tulis hasil yang seharusnya muncul."+
+   '<span class="ex"><b>Contoh untuk isian iuran (Rp5.000):</b><br>1) <b>Normal:</b> 5000 → tersimpan, kas bertambah.<br>2) <b>Batas:</b> 0 → ditolak, karena iuran tidak boleh 0.<br>3) <b>Salah:</b> "lima ribu" (huruf) → muncul pesan "isi dengan angka".</span>',
+   "Rekam voice note <b>3 menit</b>: masalah yang kamu pilih, cara kerja aplikasimu, dan hasil uji fiturnya. Kalau kamu sempat mencoba prompt-mu di AI, ceritakan juga hasilnya (tidak wajib)."],
+  bukti:["Analisis kebutuhan: pengguna, masalah, dan 3 fitur","Foto sketsa satu layar (tulis tangan, dengan nama, kelas, dan tanggal)","Prompt terstruktur 4 bagian","Tabel Uji Fitur: data normal, batas, dan salah","Voice note 3 menit"]}
+};
+const IC={
+ m1:'<circle cx="5" cy="7" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><path d="M3 14v-1a2 2 0 0 1 4 0v1M10 14v-1a2 2 0 0 1 4 0v1M17 14v-1a2 2 0 0 1 4 0v1M4 19h16M16 17l2 2-2 2"/>',
+ m2:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>',
+ pg:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/>'};
+const KEY="perbaikan_psas_xi";
+const PRATINJAU=/[?&]pratinjau=1/.test(location.search);
+let S=Object.assign({scr:"masuk",nama:"",kelas:"",absen:"",misi:"",cek:{},ai:"",terkirim:""},load());
+function load(){if(PRATINJAU)return {scr:"beranda",nama:"Pratinjau Guru",kelas:"XI-F1",absen:"–"};try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+function save(){if(PRATINJAU)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function set(o){Object.assign(S,o);save();render();window.scrollTo(0,0);}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const $=id=>document.getElementById(id);
+const backBtn='<button class="back" id="bk" aria-label="Kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>';
+const foot='<div class="foot"><a href="index.html">Halaman latihan PSAS</a> · SMA Kartika XIX-1 Bandung</div>';
+
+function scrMasuk(){
+ const L=DAFTAR[S.kelas]||[];
+ return '<div class="pad" style="padding-top:44px"><div style="display:flex;flex-direction:column;gap:8px"><div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/><path d="M8 11h4"/></svg></div>'+
+ '<h1>Perbaikan Nilai Informatika</h1><p class="mut">Informatika Kelas XI · SMA Kartika XIX-1 Bandung</p></div>'+
+ '<div class="lbl">1. Pilih kelas<div class="grid4">'+KELAS.map(k=>'<button class="chip'+(S.kelas===k?" on":"")+'" data-k="'+k+'">'+k+'</button>').join("")+'</div></div>'+
+ (S.kelas?
+ '<label class="lbl" style="max-width:160px">2. Ketik no. absen<input class="inp" id="ab" inputmode="numeric" maxlength="2" value="'+esc(S.absen)+'" placeholder="contoh: 7"></label>'+
+ '<label class="lbl">Nama (terisi otomatis, atau pilih dari daftar)<select class="inp" id="nm"><option value="">— pilih namamu —</option>'+
+  L.map((n,i)=>!n?'':'<option value="'+(i+1)+'"'+(String(i+1)===S.absen?" selected":"")+'>'+(i+1)+'. '+esc(n)+'</option>').join("")+'</select></label>'+
+ '<p class="mut" id="cek" style="font-size:14px"></p>'
+ :'<p class="mut" style="font-size:14px">Setelah memilih kelas, daftar nama kelasmu akan muncul.</p>')+
+ '<p class="err" id="er"></p><button class="pri" id="go">Masuk</button></div>'+foot;}
+function bindMasuk(){
+ document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(b.dataset.k!==S.kelas)set({kelas:b.dataset.k,absen:"",nama:""});});
+ const L=DAFTAR[S.kelas]||[];
+ const info=()=>{const a=$("ab")?$("ab").value.trim():"";const n=L[+a-1];
+  if($("cek"))$("cek").innerHTML=n?'Kamu: <b>'+esc(n)+'</b> · '+esc(S.kelas)+' · absen '+(+a)+'. Pastikan benar.':(+a>=1&&+a<=L.length?'No. absen '+(+a)+' tidak ada di daftar perbaikan nilai.':"");};
+ if($("ab")){
+  $("ab").oninput=()=>{const a=$("ab").value.replace(/\D/g,"");$("ab").value=a;$("nm").value=L[+a-1]?String(+a):"";$("er").textContent="";info();};
+  $("nm").onchange=()=>{$("ab").value=$("nm").value;$("er").textContent="";info();};
+  info();}
+ $("go").onclick=()=>{
+  if(!S.kelas){$("er").textContent="Pilih kelasmu dulu.";return;}
+  const a=+$("ab").value.trim(),n=L[a-1];
+  if(!(a>=1&&a<=L.length)){$("er").textContent="No. absen tidak ada di daftar kelasmu.";return;}
+  if(!n){$("er").textContent="No. absen "+a+" tidak ada di daftar perbaikan nilai.";return;}
+  set({nama:n,absen:String(a),scr:"beranda"});};}
+
+function scrBeranda(){
+ const card=k=>{const m=MISI[k],n=m.bukti.filter((_,i)=>S.cek[k+i]).length,pilih=S.misi===k;
+  return '<button class="misi" data-m="'+k+'" style="'+(pilih?"border:2px solid var(--t)":"")+'"><span class="ic" style="background:'+m.warna[0]+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="'+m.warna[1]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg></span>'+
+  '<span style="flex:1"><b>'+m.judul+'</b><span>'+m.ringkas+'</span></span>'+
+  '<span class="tag" style="background:'+(pilih?"var(--t)":m.warna[0])+';color:'+(pilih?"#fff":m.warna[1])+'">'+(pilih?(S.terkirim===k?"Terkirim":n+"/5"):m.jenis)+'</span></button>';};
+ return '<div class="hero"><small>'+esc(S.kelas)+' · absen '+esc(S.absen)+'</small><b>Halo, '+esc(S.nama.split(" ")[0])+'</b></div>'+
+ '<div class="card float"><b style="font-size:16px">Aturan main</b>'+
+ [["1","Pilih <b>salah satu</b> tugas dan selesaikan dalam <b>1 hari</b>."],
+  ["2","Data dicatat sendiri dan <b>ditulis tangan</b>. Setiap foto bukti menampilkan kertas bertuliskan <b>nama, kelas, dan tanggal</b>."],
+  ["3","Kirim <b>voice note 2–3 menit</b> dengan suaramu: apa yang kamu lakukan, materi informatika apa yang kamu pakai, dan apa yang sekarang kamu pahami."],
+  ["4","Boleh bertanya ke AI untuk memahami materi, asal ditulis \"Saya memakai AI untuk …\". Data, foto, dan suara harus milikmu sendiri."],
+  ["5","Kirim lewat <b>Gmail</b> atau <b>WhatsApp</b> dari halaman ini. Guru akan memeriksa kirimanmu, lalu <b>hasil dan nilai barumu</b> bisa kamu lihat di bagian <b>Hasil perbaikanku</b> di bawah."]]
+ .map(r=>'<div class="rule"><i>'+r[0]+'</i><span>'+r[1]+'</span></div>').join("")+
+ '<details><summary>Cara dinilai</summary><table class="rb"><tr><td>Data asli</td><td>Dicatat sendiri, ditulis tangan, foto berlabel</td></tr><tr><td>Kaitan materi</td><td>Konsep informatika dipakai tepat</td></tr><tr><td>Penalaran</td><td>Kesimpulan sesuai data</td></tr><tr><td>Penjelasan</td><td>Voice note menjelaskan dengan kata sendiri</td></tr></table>'+
+ '</details></div>'+
+ '<div class="pad"><b style="font-size:15px">Perbaikan – pilih salah satu</b>'+card("m1")+card("m2")+
+ '<b style="font-size:15px;margin-top:6px">Penambahan Nilai – khusus yang sudah tuntas</b>'+card("pg")+
+ '<div class="card" id="hasil"><b style="font-size:16px">Hasil perbaikanku</b><span class="mut" style="font-size:14px">Setelah kirimanmu diperiksa guru, status dan nilai barumu muncul di sini. Masukkan NISN-mu untuk melihatnya.</span>'+
+ '<input class="inp" id="nisn" inputmode="numeric" maxlength="10" placeholder="NISN (10 angka)"><button class="sec" id="lihat">Lihat hasil</button><div id="hs"></div></div>'+
+ '<button class="sec" id="out" style="height:44px;font-size:14px;border-color:#d4d9e0;color:var(--mut)">Bukan '+esc(S.nama.split(" ")[0])+'? Ganti akun</button></div>'+foot;}
+function bindBeranda(){
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const k=b.dataset.m;
+  if(S.misi&&S.misi!==k&&S.terkirim){if(!confirm("Kamu sudah mengirim "+MISI[S.misi].judul+". Tetap buka tugas lain?"))return;}
+  set({misi:k,scr:"misi"});});
+ $("lihat").onclick=lihatHasil;
+ $("out").onclick=()=>{if(confirm("Keluar dan hapus data di HP ini?")){localStorage.removeItem(KEY);S={scr:"masuk",nama:"",kelas:"",absen:"",misi:"",cek:{},ai:"",terkirim:""};render();}};}
+
+async function perbId(k,a,nisn){const e=new TextEncoder();const km=await crypto.subtle.importKey("raw",e.encode(String(nisn).replace(/\D/g,"").replace(/^0+/,"")),"PBKDF2",false,["deriveBits"]);
+ const x=await crypto.subtle.deriveBits({name:"PBKDF2",salt:e.encode("perbaikan|"+k+"|"+(+a)),iterations:20000,hash:"SHA-256"},km,128);
+ return Array.from(new Uint8Array(x)).map(v=>v.toString(16).padStart(2,"0")).join("");}
+function hitungNaik(){const e=$("nb");if(!e)return;const A=+e.dataset.a,B=+e.dataset.b,dec=(String(B).split(".")[1]||"").length;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||isNaN(A)||isNaN(B)){e.textContent=e.dataset.b;return;}
+ const t0=performance.now()+450,D=1700;const f=n=>{const k=Math.min(1,Math.max(0,(n-t0)/D)),v=A+(B-A)*(1-Math.pow(1-k,3));e.textContent=k>=1?e.dataset.b:v.toFixed(dec);if(k<1)requestAnimationFrame(f);else e.classList.add("pop");};requestAnimationFrame(f);}
+async function lihatHasil(){
+ const nisn=$("nisn").value.replace(/\D/g,""),o=$("hs");
+ if(nisn.length<6){o.innerHTML='<p class="err">Tulis NISN-mu dengan benar.</p>';return;}
+ o.innerHTML='<p class="mut">Memuat…</p>';
+ try{const r=await fetch("hasil-perbaikan.json?v="+Date.now(),{cache:"no-store"});const D=await r.json();
+  const x=D[await perbId(S.kelas,S.absen,nisn)];
+  if(!x){o.innerHTML='<div class="rule"><i>…</i><span>Belum ada hasil. Kirimanmu mungkin belum diperiksa, atau NISN yang kamu tulis belum tepat. Cek lagi nanti ya.</span></div>';return;}
+  const naik=(x.b!=null&&x.a!=null)?Math.round((x.b-x.a)*100)/100:null;
+  o.innerHTML=(x.s==="Terverifikasi"?'<div class="ok">✓ Kirimanmu sudah diperiksa dan diterima. Kerja bagus!</div>':'<div class="ok" style="background:#fef3c7;color:#92400e">Kirimanmu perlu dilengkapi. Baca catatan guru di bawah, lalu kirim ulang ya.</div>')+
+   (x.t?'<p style="margin:10px 0 0;font-size:14px">Tugas: <b>'+esc(x.t)+'</b></p>':'')+
+   (x.b!=null?'<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 4px"><div style="text-align:center"><small class="mut">Nilai PSAS</small><div style="font-size:26px;font-weight:800;color:var(--mut)">'+esc(x.a)+'</div></div><div style="font-size:22px;color:var(--mut)">→</div><div style="text-align:center"><small class="mut">Nilai baru</small><div id="nb" data-a="'+esc(x.a)+'" data-b="'+esc(x.b)+'" style="font-size:34px;font-weight:800;color:var(--t);font-variant-numeric:tabular-nums">'+esc(x.a)+'</div></div></div>'+(naik>0?'<p style="text-align:center;margin:0;font-weight:700;color:var(--t)">Naik '+naik+' poin 🎉</p>':''):'')+
+   (x.c?'<p style="margin:10px 0 0;font-size:14px;line-height:1.5">Catatan guru: '+esc(x.c)+'</p>':'');
+  hitungNaik();
+ }catch(e){o.innerHTML='<p class="err">Gagal memuat. Periksa internetmu lalu coba lagi.</p>';}}
+function scrMisi(){
+ const k=S.misi,m=MISI[k],n=m.bukti.filter((_,i)=>S.cek[k+i]).length;
+ return '<div class="top">'+backBtn+'<b>'+m.judul+'</b></div><div class="pad">'+
+ '<p style="margin:0;font-size:15px;line-height:1.55">'+m.ringkas+'</p><div class="pills">'+m.pills.map(p=>'<span class="pill">'+p+'</span>').join("")+'</div>'+
+ '<div class="card"><b style="font-size:16px">Langkah</b><ol class="steps">'+m.langkah.map(l=>'<li><span>'+l+'</span></li>').join("")+'</ol></div>'+
+ '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Yang dikumpulkan</b><span class="mut" style="font-weight:700">'+n+'/'+m.bukti.length+' siap</span></div>'+
+ '<div class="bar"><div style="width:'+(n/m.bukti.length*100)+'%"></div></div>'+
+ m.bukti.map((b,i)=>'<button class="ck'+(S.cek[k+i]?" on":"")+'" data-c="'+i+'"><span class="box">'+(S.cek[k+i]?"✓":"")+'</span><span>'+b+'</span></button>').join("")+
+ '<p class="mut" style="font-size:13px">Centang setiap bukti yang sudah kamu siapkan di HP.</p></div>'+
+ '<button class="pri" id="lanjut"'+(n<m.bukti.length?" disabled":"")+'>'+(n<m.bukti.length?"Siapkan semua bukti dulu":"Lanjut ke pengiriman")+'</button></div>'+foot;}
+function bindMisi(){
+ $("bk").onclick=()=>set({scr:"beranda"});
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c,id=S.misi+c;S.cek[id]=!S.cek[id];save();render();const x=document.querySelector('[data-c="'+c+'"] .box');if(x&&S.cek[id])x.classList.add("tickA");});
+ $("lanjut").onclick=()=>set({scr:"kirim"});}
+
+function pesan(){
+ const m=MISI[S.misi];
+ return {subjek:"Perbaikan Nilai Informatika – "+S.kelas+" – "+S.absen+" – "+S.nama,
+  isi:"Assalamu'alaikum Pak, berikut tugas "+m.jenis.toLowerCase()+" PSAS Informatika saya.\n\n"+
+  "Nama: "+S.nama+"\nKelas: "+S.kelas+"\nNo. absen: "+S.absen+"\nTugas: "+m.judul+"\n\n"+
+  "Bukti terlampir:\n"+m.bukti.map((b,i)=>(i+1)+". "+b).join("\n")+"\n\n"+
+  "Pemakaian AI: "+(S.ai.trim()?"Saya memakai AI untuk "+S.ai.trim():"Saya tidak memakai AI.")+"\n\nTerima kasih, Pak."};}
+function scrKirim(){
+ const p=pesan();
+ return '<div class="top">'+backBtn+'<b>Kirim ke guru</b></div><div class="pad">'+
+ '<div class="card"><b style="font-size:16px">'+MISI[S.misi].judul+'</b><span class="mut">'+esc(S.nama)+' · '+esc(S.kelas)+' · absen '+esc(S.absen)+'</span></div>'+
+ '<label class="lbl">Pemakaian AI (kosongkan jika tidak memakai)<textarea id="ai" rows="3" placeholder="Saya memakai AI untuk …">'+esc(S.ai)+'</textarea></label>'+
+ '<div class="warn"><b>Penting:</b> tombol di bawah membuka Gmail atau WhatsApp dengan pesan yang sudah terisi. Setelah itu <b>lampirkan semua foto dan voice note</b>, lalu tekan Kirim di aplikasinya.</div>'+
+ (S.terkirim===S.misi?'<div class="ok">✓ Kamu sudah membuka pengiriman untuk tugas ini. Pastikan semua lampiran sudah terkirim.</div>':'')+
+ '<div class="btnrow"><a class="pri gm" id="gm" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="#">Kirim lewat Gmail</a>'+
+ '<a class="pri wa" id="wa" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="#">Kirim lewat WhatsApp</a>'+
+ '<button class="sec" id="cp">Salin isi pesan</button></div>'+
+ '<p class="mut" style="font-size:13px">Gmail: dikirim ke '+EMAIL+'. WhatsApp: pilih kontak guru Informatika setelah aplikasi terbuka. Subjek: <i>'+esc(p.subjek)+'</i></p></div>'+foot;}
+function bindKirim(){
+ $("bk").onclick=()=>{S.ai=$("ai").value;set({scr:"misi"});};
+ $("ai").oninput=e=>{S.ai=e.target.value;save();};
+ $("gm").onclick=e=>{e.preventDefault();const p=pesan();S.terkirim=S.misi;save();
+  location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(p.subjek)+"&body="+encodeURIComponent(p.isi);};
+ $("wa").onclick=e=>{e.preventDefault();const p=pesan();S.terkirim=S.misi;save();
+  location.href="https://wa.me/?text="+encodeURIComponent("*"+p.subjek+"*\n\n"+p.isi);};
+ $("cp").onclick=()=>{const p=pesan();const t=p.subjek+"\n\n"+p.isi;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("cp").textContent="✓ Tersalin";},()=>{prompt("Salin pesan ini:",t);});};}
+
+function render(){
+ if(S.scr!=="masuk"&&!(S.nama&&S.kelas&&S.absen))S.scr="masuk";
+ if((S.scr==="misi"||S.scr==="kirim")&&!MISI[S.misi])S.scr="beranda";
+ const v={masuk:[scrMasuk,bindMasuk],beranda:[scrBeranda,bindBeranda],misi:[scrMisi,bindMisi],kirim:[scrKirim,bindKirim]}[S.scr];
+ const anim=PREV===null?"in-fade":(PREV===S.scr?"":(ORD[S.scr]>ORD[PREV]?"in-fwd":"in-back"));PREV=S.scr;
+ $("app").innerHTML=(PRATINJAU?'<div style="background:#b45309;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:7px">Mode pratinjau guru · tidak tersimpan</div>':"")+'<div class="scr '+anim+'">'+v[0]()+'</div>';v[1]();
+ const sc=document.querySelector(".scr");if(anim){sc.addEventListener("animationend",()=>sc.classList.remove(anim),{once:true});
+  let i=0;document.querySelectorAll(".scr .float, .scr > .pad > *").forEach(el=>{el.classList.add("rise");el.style.setProperty("--i",i++);});}
+ onScroll();}
+const ORD={masuk:0,beranda:1,misi:2,kirim:3};let PREV=null;
+function onScroll(){const y=Math.max(0,window.scrollY),hero=document.querySelector(".hero"),top=document.querySelector(".top");
+ if(top)top.classList.toggle("scrolled",y>4);
+ if(hero&&y<400){hero.style.setProperty("--py",(y*0.5)+"px");hero.querySelectorAll(":scope>*").forEach(c=>{c.style.transform="translateY("+(y*0.35)+"px)";c.style.opacity=String(Math.max(0,1-y/150));});}}
+addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
+render();
+</script>
+</body>
+</html>
