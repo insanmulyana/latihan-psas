@@ -105,38 +105,34 @@ const DAFTAR={"XI-F1":["Adzka Eka Arana","Afifah Salsabila Najla Andini","Ahmad 
 const KELAS=["XI-F1", "XI-F2"];
 const MISI={
  m1:{judul:"Pilihan 1 – Antrean Pagi di Rumahku",jenis:"Perbaikan",warna:["#e7eef6","#34587d"],
-  ringkas:"Amati antrean kamar mandi atau sarapan di rumah, peragakan antreannya, lalu cari urutan yang lebih cepat.",
-  pills:["Antrean (FIFO)","Algoritma bernomor","Efisiensi waktu","SDGs 3 & 11","1 hari"],
-  langkah:["Pagi hari, amati satu antrean di rumahmu: kamar mandi, sarapan, atau setrika seragam. Catat di kertas <b>minimal 3 anggota keluarga</b> (boleh nama panggilan): urutan datang, jam mulai, dan jam selesai."+
-   '<span class="ex"><b>Contoh:</b><br>1. Ayah · mulai 05.00 · selesai 05.10 (10 menit)<br>2. Kakak · mulai 05.10 · selesai 05.25 (15 menit)<br>3. Aku · mulai 05.25 · selesai 05.30 (5 menit)</span>',
-   "Peragakan antrean itu dengan <b>benda di rumah</b> (sandal, gelas, atau botol) yang diberi kertas nama. Foto 3 tahap: <b>semua mengantre</b> → <b>yang paling depan dilayani lalu keluar</b> → <b>sisa antrean</b>. Inilah prinsip antrean <b>FIFO</b> (First In, First Out): yang datang pertama, keluar pertama.",
-   "Tulis <b>langkah antrean</b> di rumahmu dalam kalimat bernomor. Setiap langkah harus jelas, berurutan, dan ada akhirnya."+
-   '<span class="ex"><b>Contoh:</b><br>1. Anggota keluarga yang bangun berdiri di belakang antrean.<br>2. Yang paling depan masuk kamar mandi.<br>3. Setelah selesai, ia keluar dan orang berikutnya maju.<br>4. Ulangi langkah 2–3 sampai antrean kosong.</span>',
-   "Hitung <b>total waktu menunggu</b> semua orang dengan urutan tadi. Lalu coba susun urutan lain, misalnya yang paling cepat didahulukan, dan hitung lagi. Mana yang lebih hemat waktu?"+
-   '<span class="ex"><b>Contoh:</b> urutan Ayah (10) → Kakak (15) → Aku (5): menunggu 0 + 10 + 25 = <b>35 menit</b>.<br>Urutan Aku (5) → Ayah (10) → Kakak (15): menunggu 0 + 5 + 15 = <b>20 menit</b>. Lebih hemat 15 menit.</span>'],
-  bukti:["Foto catatan antrean pagi (tulis tangan, dengan nama, kelas, dan tanggal)","3 foto peragaan antrean dengan benda di rumah","Langkah antrean bernomor","Perhitungan total waktu menunggu dua urutan","Voice note 2–3 menit"]},
- m2:{judul:"Pilihan 2 – Data Isi Dapurku",jenis:"Perbaikan",warna:["#e6f0ea","#3d6b52"],
-  ringkas:"Data barang di dapur atau kulkas, rapikan tabelnya, lalu temukan barang yang hampir kedaluwarsa.",
-  pills:["Tabel datar","Tabel terhubung & ID","Data bersarang","SDGs 12","1 hari"],
-  langkah:["Buka lemari dapur dan kulkas di rumahmu. Data <b>minimal 10 barang</b> di kertas sebagai <b>tabel datar</b> dengan kolom: Tempat, Rak, Barang, Tanggal kedaluwarsa. Foto tempatnya dengan kertas nama, kelas, dan tanggal."+
-   '<span class="ex"><b>Contoh:</b><br>Kulkas · Rak atas · Susu · 20-12-2026<br>Kulkas · Rak atas · Telur · 18-12-2026<br>Lemari dapur · Rak 2 · Kecap · 05-06-2027</span>',
-   "Lingkari data yang <b>ditulis berulang-ulang</b> (duplikasi), misalnya \"Kulkas\" dan \"Rak atas\". Pecah tabelmu menjadi <b>2 tabel terhubung</b> dengan <b>ID</b>: Tabel Tempat (ID, Tempat, Rak) dan Tabel Barang (Barang, Kedaluwarsa, ID Tempat)."+
-   '<span class="ex"><b>Contoh:</b><br>Tabel Tempat: T1 · Kulkas · Rak atas &nbsp;|&nbsp; T2 · Lemari dapur · Rak 2<br>Tabel Barang: Susu · 20-12-2026 · T1 &nbsp;|&nbsp; Telur · 18-12-2026 · T1 &nbsp;|&nbsp; Kecap · 05-06-2027 · T2</span>',
-   "Gambar <b>data bersarang</b> isi dapurmu seperti pohon: Rumah → Tempat → Rak → Barang."+
-   '<span class="ex"><b>Contoh:</b> Rumah → Kulkas → Rak atas → Susu, Telur</span>',
-   "Urutkan barang dari kedaluwarsa paling dekat. Tunjukkan <b>3 barang</b> yang harus dipakai lebih dulu ke orang tuamu, lalu tempel kertas kecil \"pakai dulu\" pada barang itu dan foto."],
-  bukti:["Foto tabel datar 10 barang (tulis tangan, dengan nama, kelas, dan tanggal)","Foto 2 tabel terhubung dengan ID","Gambar data bersarang (pohon)","Foto 3 barang berlabel \"pakai dulu\"","Voice note 2–3 menit"]},
- pg:{judul:"Alat Kecil untuk Keluargaku",jenis:"Penambahan",warna:["#fef3c7","#92400e"],
-  ringkas:"Khusus yang sudah tuntas. Buat alat sederhana dengan bantuan AI untuk kebutuhan keluarga, lalu uji bersama mereka.",
-  pills:["Prompt terstruktur","Uji fitur","Perbaikan dari laporan pengguna","SDGs 4 & 12","1 hari"],
-  langkah:["Tanyakan ke satu anggota keluarga: pekerjaan kecil apa yang ingin dibantu HP? Contoh: menghitung total belanja, daftar belanja, atau menghitung uang jajan seminggu. Pilih satu.",
-   "Minta AI membuatkan alatnya sebagai <b>satu file HTML</b>, memakai prompt dengan 4 bagian: <b>peran, tugas, konteks, dan format</b>. Buka hasilnya di HP atau laptop, lalu ambil tangkapan layar."+
-   '<span class="ex"><b>Contoh prompt:</b> Kamu programmer web <i>(peran)</i>. Buat alat penghitung total belanja <i>(tugas)</i> untuk ibu saya yang belanja di warung setiap pagi <i>(konteks)</i>. Hasilnya satu file HTML dengan kolom harga dan tombol "Tambah" <i>(format)</i>.</span>',
-   "Uji alatmu dengan <b>3 data</b>, lalu tangkap layar hasilnya: <b>data biasa</b>, <b>data di batas</b>, dan <b>data yang salah</b>. Tulis apakah hasilnya sudah benar."+
-   '<span class="ex"><b>Contoh untuk penghitung belanja:</b><br>1) <b>Biasa:</b> 5000 + 12000 → total 17.000. Benar.<br>2) <b>Di batas:</b> harga 0 → seharusnya ditolak, tetapi ternyata diterima. Perlu diperbaiki.<br>3) <b>Salah:</b> diketik "lima ribu" → muncul pesan "isi dengan angka". Benar.</span>',
-   "Minta anggota keluargamu mencoba alat itu. Catat <b>satu keluhan</b> mereka, misalnya hurufnya terlalu kecil. Sampaikan keluhan itu dan hasil uji yang salah ke AI untuk diperbaiki, lalu uji lagi.",
-   "Rekam voice note <b>3 menit</b>: kebutuhan keluargamu, isi prompt-mu, hasil uji sebelum dan sesudah diperbaiki, dan pendapat anggota keluarga yang mencoba."],
-  bukti:["Prompt 4 bagian yang kamu pakai","Tangkapan layar alat sebelum dan sesudah diperbaiki","Tangkapan layar 3 data uji","Catatan keluhan anggota keluarga","Voice note 3 menit"]}
+  ringkas:"Catat antrean pagi di rumahmu, peragakan dengan benda, lalu cari urutan yang paling hemat waktu.",
+  pills:["Antrean (FIFO)","Algoritma bernomor","Efisiensi waktu","Tulis tangan","1 hari"],
+  langkah:["Pagi hari, amati satu antrean di rumahmu (kamar mandi, sarapan, atau setrika seragam). <b>Tulis tangan</b> catatan minimal <b>3 anggota keluarga</b>: urutan datang, jam mulai, dan jam selesai. Foto catatanmu dengan kertas nama, kelas, dan tanggal."+
+   '<span class="ex"><b>Contoh:</b><br>1. Ayah · 05.00–05.10 (10 menit)<br>2. Kakak · 05.10–05.25 (15 menit)<br>3. Aku · 05.25–05.30 (5 menit)</span>',
+   "Peragakan antrean itu dengan benda di rumah (sandal, gelas, atau botol) yang diberi kertas nama, lalu foto 3 tahap: <b>semua mengantre</b> → <b>yang paling depan keluar</b> → <b>sisa antrean</b>. Di bawah fotonya, tulis tangan <b>langkah antrean bernomor</b> sesuai prinsip FIFO (yang datang pertama, keluar pertama)."+
+   '<span class="ex"><b>Contoh langkah:</b> 1. Yang bangun berdiri di belakang antrean. 2. Yang paling depan masuk kamar mandi. 3. Setelah selesai, ia keluar dan orang berikutnya maju. 4. Ulangi langkah 2–3 sampai antrean kosong.</span>',
+   "Dari <b>datamu sendiri</b>, hitung total waktu menunggu dengan urutan tadi. Lalu hitung lagi kalau yang paling cepat didahulukan. Tulis urutan mana yang lebih hemat dan berapa menit bedanya."+
+   '<span class="ex"><b>Contoh:</b> Ayah → Kakak → Aku: menunggu 0 + 10 + 25 = <b>35 menit</b>. Aku → Ayah → Kakak: menunggu 0 + 5 + 15 = <b>20 menit</b>. Lebih hemat 15 menit.</span>'],
+  bukti:["Foto catatan antrean pagi (tulis tangan, dengan nama, kelas, dan tanggal)","3 foto peragaan antrean dan langkah bernomor (tulis tangan)","Perhitungan total waktu menunggu dua urutan","Voice note 2–3 menit"]},
+ m2:{judul:"Pilihan 2 – Catatan Belanja Rumah",jenis:"Perbaikan",warna:["#e6f0ea","#3d6b52"],
+  ringkas:"Ubah struk atau catatan belanja keluargamu menjadi tabel yang rapi, lalu temukan data yang berulang.",
+  pills:["Tabel datar","Tabel terhubung & ID","Jumlah sel","Tulis tangan","1 hari"],
+  langkah:["Kumpulkan struk atau catatan belanja keluargamu hari ini atau kemarin (boleh tanya ke orang tua), <b>minimal 8 barang dari 2 tempat</b>. <b>Tulis tangan</b> sebagai tabel datar dengan kolom: Tempat, Alamat tempat, Barang, Harga. Foto struk atau catatan aslinya di samping tabelmu."+
+   '<span class="ex"><b>Contoh:</b><br>Warung Bu Ani · Jl. Melati 3 · Telur 1 kg · 28.000<br>Warung Bu Ani · Jl. Melati 3 · Gula 1 kg · 17.000<br>Alfamart · Jl. Riau 10 · Sabun · 5.000</span>',
+   "Lingkari data yang <b>ditulis berulang-ulang</b> (misalnya nama dan alamat warung yang sama), lalu pecah tabelmu menjadi <b>2 tabel terhubung</b> dengan <b>ID</b>: Tabel Tempat (ID, Nama, Alamat) dan Tabel Belanja (Barang, Harga, ID Tempat)."+
+   '<span class="ex"><b>Contoh:</b><br>Tabel Tempat: T1 · Warung Bu Ani · Jl. Melati 3 &nbsp;|&nbsp; T2 · Alfamart · Jl. Riau 10<br>Tabel Belanja: Telur · 28.000 · T1 &nbsp;|&nbsp; Gula · 17.000 · T1 &nbsp;|&nbsp; Sabun · 5.000 · T2</span>',
+   "Hitung <b>jumlah sel</b> (baris × kolom) tabel datar dan kedua tabel terhubung, juga <b>total belanja</b> di setiap tempat. Tanyakan ke orang tuamu satu barang yang sebenarnya bisa dihemat, lalu tulis jawabannya."+
+   '<span class="ex"><b>Contoh:</b> tabel datar 8 × 4 = 32 sel. Tabel Tempat 2 × 3 = 6 sel, Tabel Belanja 8 × 3 = 24 sel, totalnya 30 sel.</span>'],
+  bukti:["Foto struk atau catatan asli di samping tabel datar (tulis tangan, dengan nama, kelas, dan tanggal)","Foto 2 tabel terhubung dengan ID","Perhitungan jumlah sel, total per tempat, dan 1 barang yang bisa dihemat","Voice note 2–3 menit"]},
+ pg:{judul:"Uji Fitur Alat di Rumahku",jenis:"Penambahan",warna:["#fef3c7","#92400e"],
+  ringkas:"Khusus yang sudah tuntas. Uji satu alat di rumah dengan data normal, batas, dan salah, lalu usulkan perbaikannya.",
+  pills:["Tabel Uji Fitur","Laporan pengguna","Rancangan tampilan","Tulis tangan","1 hari"],
+  langkah:["Pilih satu alat di rumah yang menerima angka: kalkulator HP, timer HP, timbangan dapur digital, remote AC, atau rice cooker. Tanyakan ke satu anggota keluarga cara memakainya dan <b>satu keluhan</b> saat memakainya, lalu tulis tangan jawabannya.",
+   "Uji satu fiturnya dengan <b>3 data</b>: <b>normal</b>, <b>batas</b>, dan <b>salah</b>. Foto layar atau alatnya di setiap uji bersama kertas nama, kelas, dan tanggal. Tulis tangan <b>Tabel Uji Fitur</b> dengan kolom: data, hasil yang kamu duga, dan hasil sebenarnya."+
+   '<span class="ex"><b>Contoh untuk kalkulator HP:</b><br>1) <b>Normal:</b> 12000 + 5000 → diduga 17000, ternyata 17000.<br>2) <b>Batas:</b> 99999999 × 99999999 → angka terlalu panjang, apa yang muncul di layar?<br>3) <b>Salah:</b> 10 ÷ 0 → apa pesan yang muncul di HP-mu?</span>',
+   "Dari keluhan keluargamu dan hasil ujimu, tulis <b>satu usulan perbaikan</b> untuk alat itu, lalu <b>gambar tangan</b> tampilan layar atau tombolnya setelah diperbaiki."+
+   '<span class="ex"><b>Contoh:</b> Ibu kesulitan membaca angka timbangan karena terlalu kecil. Usulan: angka dibuat lebih besar dan ada bunyi saat berat sudah stabil.</span>'],
+  bukti:["Catatan cara pakai dan keluhan anggota keluarga (tulis tangan)","3 foto uji alat dengan kertas nama, kelas, dan tanggal","Tabel Uji Fitur (tulis tangan)","Gambar usulan perbaikan tampilan","Voice note 3 menit"]}
 };
 const IC={
  m1:'<circle cx="5" cy="7" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><path d="M3 14v-1a2 2 0 0 1 4 0v1M10 14v-1a2 2 0 0 1 4 0v1M17 14v-1a2 2 0 0 1 4 0v1M4 19h16M16 17l2 2-2 2"/>',
@@ -185,7 +181,7 @@ function scrBeranda(){
  const card=k=>{const m=MISI[k],n=m.bukti.filter((_,i)=>S.cek[k+i]).length,pilih=S.misi===k;
   return '<button class="misi" data-m="'+k+'" style="'+(pilih?"border:2px solid var(--t)":"")+'"><span class="ic" style="background:'+m.warna[0]+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="'+m.warna[1]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg></span>'+
   '<span style="flex:1"><b>'+m.judul+'</b><span>'+m.ringkas+'</span></span>'+
-  '<span class="tag" style="background:'+(pilih?"var(--t)":m.warna[0])+';color:'+(pilih?"#fff":m.warna[1])+'">'+(pilih?(S.terkirim===k?"Terkirim":n+"/5"):m.jenis)+'</span></button>';};
+  '<span class="tag" style="background:'+(pilih?"var(--t)":m.warna[0])+';color:'+(pilih?"#fff":m.warna[1])+'">'+(pilih?(S.terkirim===k?"Terkirim":n+"/"+m.bukti.length):m.jenis)+'</span></button>';};
  return '<div class="hero"><small>'+esc(S.kelas)+' · absen '+esc(S.absen)+'</small><b>Halo, '+esc(S.nama.split(" ")[0])+'</b></div>'+
  '<div class="card float"><b style="font-size:16px">Aturan main</b>'+
  [["1","Pilih <b>salah satu</b> tugas dan selesaikan dalam <b>1 hari</b>."],
