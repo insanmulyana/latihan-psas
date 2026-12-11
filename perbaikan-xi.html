@@ -56,6 +56,7 @@ code{background:#0f172a;color:#e2ecf5;padding:2px 6px;border-radius:6px;font-siz
 .bar div{height:100%;background:var(--t);border-radius:99px;transition:width .2s}
 textarea{border:1px solid #d4d9e0;border-radius:12px;padding:12px;font-size:15px;width:100%;resize:vertical}
 .ok{background:#e8f6ec;color:#14532d;border-radius:14px;padding:14px;font-size:14px;font-weight:600;line-height:1.5}
+.batas{background:#fff8e6;border:1px solid #f0d48a;color:#5c4510;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45}
 .warn{background:#fdf3e7;color:#5a2d06;border-radius:14px;padding:14px;font-size:14px;line-height:1.5}
 .btnrow{display:flex;flex-direction:column;gap:10px}
 .gm{background:#c5221f}.wa{background:#128c4b}
@@ -140,6 +141,8 @@ const IC={
  pg:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/>'};
 const KEY="perbaikan_psas_xi";
 const PRATINJAU=/[?&]pratinjau=1/.test(location.search);
+const BATAS=new Date("2026-12-14T23:59:59+07:00");
+const DITUTUP=!PRATINJAU&&Date.now()>BATAS.getTime();
 let S=Object.assign({scr:"masuk",nama:"",kelas:"",absen:"",misi:"",cek:{},ai:"",terkirim:""},load());
 function load(){if(PRATINJAU)return {scr:"beranda",nama:"Pratinjau Guru",kelas:"XI-F1",absen:"–"};try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
 function save(){if(PRATINJAU)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -152,7 +155,7 @@ const foot='<div class="foot"><a href="index.html">Halaman latihan PSAS</a> · S
 function scrMasuk(){
  const L=DAFTAR[S.kelas]||[];
  return '<div class="pad" style="padding-top:44px"><div style="display:flex;flex-direction:column;gap:8px"><div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/><path d="M8 11h4"/></svg></div>'+
- '<h1>Perbaikan Nilai Informatika</h1><p class="mut">Informatika Kelas XI · SMA Kartika XIX-1 Bandung</p></div>'+
+ '<h1>Perbaikan Nilai Informatika</h1><p class="mut">Informatika Kelas XI · SMA Kartika XIX-1 Bandung</p></div>'+(DITUTUP?'<div class="warn">Pengumpulan sudah ditutup. Masuk hanya untuk melihat hasil perbaikanmu.</div>':'<div class="batas">Batas pengumpulan: <b>Senin, 14 Desember 2026 pukul 23.59 WIB</b></div>')+
  '<div class="lbl">1. Pilih kelas<div class="grid4">'+KELAS.map(k=>'<button class="chip'+(S.kelas===k?" on":"")+'" data-k="'+k+'">'+k+'</button>').join("")+'</div></div>'+
  (S.kelas?
  '<label class="lbl" style="max-width:160px">2. Ketik no. absen<input class="inp" id="ab" inputmode="numeric" maxlength="2" value="'+esc(S.absen)+'" placeholder="contoh: 7"></label>'+
@@ -182,8 +185,14 @@ function scrBeranda(){
   return '<button class="misi" data-m="'+k+'" style="'+(pilih?"border:2px solid var(--t)":"")+'"><span class="ic" style="background:'+m.warna[0]+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="'+m.warna[1]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg></span>'+
   '<span style="flex:1"><b>'+m.judul+'</b><span>'+m.ringkas+'</span></span>'+
   '<span class="tag" style="background:'+(pilih?"var(--t)":m.warna[0])+';color:'+(pilih?"#fff":m.warna[1])+'">'+(pilih?(S.terkirim===k?"Terkirim":n+"/"+m.bukti.length):m.jenis)+'</span></button>';};
- return '<div class="hero"><small>'+esc(S.kelas)+' · absen '+esc(S.absen)+'</small><b>Halo, '+esc(S.nama.split(" ")[0])+'</b></div>'+
+ const hero='<div class="hero"><small>'+esc(S.kelas)+' · absen '+esc(S.absen)+'</small><b>Halo, '+esc(S.nama.split(" ")[0])+'</b></div>';
+ const hasil='<div class="card" id="hasil"><b style="font-size:16px">Hasil perbaikanku</b><span class="mut" style="font-size:14px">Setelah kirimanmu diperiksa guru, status dan nilai barumu muncul di sini. Masukkan NISN-mu untuk melihatnya.</span>'+
+ '<input class="inp" id="nisn" inputmode="numeric" maxlength="10" placeholder="NISN (10 angka)"><button class="sec" id="lihat">Lihat hasil</button><div id="hs"></div></div>';
+ const out='<button class="sec" id="out" style="height:44px;font-size:14px;border-color:#d4d9e0;color:var(--mut)">Bukan '+esc(S.nama.split(" ")[0])+'? Ganti akun</button>';
+ if(DITUTUP)return hero+'<div class="card float"><b style="font-size:16px">Pengumpulan sudah ditutup</b><span class="mut" style="font-size:14px;line-height:1.55">Batas pengumpulan perbaikan dan penambahan nilai Kelas XI (Senin, 14 Desember 2026 pukul 23.59 WIB) sudah lewat, jadi tugas tidak bisa dikirim lagi. Kiriman yang sudah masuk sedang diperiksa guru. Hasilnya bisa kamu lihat di bawah.</span></div><div class="pad">'+hasil+out+'</div>'+foot;
+ return hero+
  '<div class="card float"><b style="font-size:16px">Aturan main</b>'+
+ '<div class="batas">Batas pengumpulan: <b>Senin, 14 Desember 2026 pukul 23.59 WIB</b></div>'+
  [["1","Pilih <b>salah satu</b> tugas dan selesaikan dalam <b>1 hari</b>."],
   ["2","Data dicatat sendiri dan <b>ditulis tangan</b>. Setiap foto bukti menampilkan kertas bertuliskan <b>nama, kelas, dan tanggal</b>."],
   ["3","Kirim <b>voice note 2–3 menit</b> dengan suaramu: apa yang kamu lakukan, materi informatika apa yang kamu pakai, dan apa yang sekarang kamu pahami."],
@@ -194,9 +203,7 @@ function scrBeranda(){
  '</details></div>'+
  '<div class="pad"><b style="font-size:15px">Perbaikan – pilih salah satu</b>'+card("m1")+card("m2")+
  '<b style="font-size:15px;margin-top:6px">Penambahan Nilai – khusus yang sudah tuntas</b>'+card("pg")+
- '<div class="card" id="hasil"><b style="font-size:16px">Hasil perbaikanku</b><span class="mut" style="font-size:14px">Setelah kirimanmu diperiksa guru, status dan nilai barumu muncul di sini. Masukkan NISN-mu untuk melihatnya.</span>'+
- '<input class="inp" id="nisn" inputmode="numeric" maxlength="10" placeholder="NISN (10 angka)"><button class="sec" id="lihat">Lihat hasil</button><div id="hs"></div></div>'+
- '<button class="sec" id="out" style="height:44px;font-size:14px;border-color:#d4d9e0;color:var(--mut)">Bukan '+esc(S.nama.split(" ")[0])+'? Ganti akun</button></div>'+foot;}
+  hasil+out+'</div>'+foot;}
 function bindBeranda(){
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const k=b.dataset.m;
   if(S.misi&&S.misi!==k&&S.terkirim){if(!confirm("Kamu sudah mengirim "+MISI[S.misi].judul+". Tetap buka tugas lain?"))return;}
@@ -270,7 +277,7 @@ function bindKirim(){
 
 function render(){
  if(S.scr!=="masuk"&&!(S.nama&&S.kelas&&S.absen))S.scr="masuk";
- if((S.scr==="misi"||S.scr==="kirim")&&!MISI[S.misi])S.scr="beranda";
+ if((S.scr==="misi"||S.scr==="kirim")&&(!MISI[S.misi]||DITUTUP))S.scr="beranda";
  const v={masuk:[scrMasuk,bindMasuk],beranda:[scrBeranda,bindBeranda],misi:[scrMisi,bindMisi],kirim:[scrKirim,bindKirim]}[S.scr];
  const anim=PREV===null?"in-fade":(PREV===S.scr?"":(ORD[S.scr]>ORD[PREV]?"in-fwd":"in-back"));PREV=S.scr;
  $("app").innerHTML=(PRATINJAU?'<div style="background:#b45309;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:7px">Mode pratinjau guru · tidak tersimpan</div>':"")+'<div class="scr '+anim+'">'+v[0]()+'</div>';v[1]();
