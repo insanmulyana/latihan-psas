@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--t:#4338ca;--ts:#eef2ff;--ink:#0f172a;--mut:#5b6473;--line:#e3e7ec;--bg:#f4f6f8}
+:root{--t:#2f5d8a;--ts:#e9f0f6;--ink:#0f172a;--mut:#5b6473;--line:#e3e7ec;--bg:#f4f6f8}
 *{box-sizing:border-box}
 body{margin:0;background:#d9dee5;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;justify-content:center}
 button,input,textarea{font-family:inherit}
@@ -23,11 +23,11 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .chip{height:46px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid #d4d9e0;background:#fff;color:var(--ink)}
 .chip.on{border:2px solid var(--t);background:var(--ts);color:var(--t)}
 .pri{height:54px;border:0;border-radius:14px;background:var(--t);color:#fff;font-size:16px;font-weight:700;width:100%}
-.pri:disabled{background:#a5a8d8}
+.pri:disabled{background:#9fb2c4}
 .sec{height:50px;border:1px solid var(--t);border-radius:14px;background:#fff;color:var(--t);font-size:15px;font-weight:700;width:100%}
 .err{color:#b42318;font-size:14px;font-weight:600;min-height:1em;margin:0}
 .hero{background:var(--t);color:#fff;padding:26px 20px 60px;display:flex;flex-direction:column;gap:4px}
-.hero small{color:#c7d2fe;font-size:14px}
+.hero small{color:#cfdeec;font-size:14px}
 .hero b{font-size:22px;font-weight:800}
 .card{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .float{margin:-40px 16px 0;box-shadow:0 6px 20px rgba(15,23,42,.08);border:0}
@@ -42,15 +42,15 @@ h1{margin:6px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .back{width:44px;height:44px;border:0;background:transparent;border-radius:10px;display:flex;align-items:center;justify-content:center}
 .top b{font-size:16px}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--ts);color:#3730a3}
+.pill{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--ts);color:#284e74}
 ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
 ol.steps li{counter-increment:s;display:flex;gap:12px;font-size:15px;line-height:1.55}
 ol.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:99px;background:var(--t);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .ex{display:block;margin-top:8px;background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;color:#1e293b}
-code{background:#0f172a;color:#e0e7ff;padding:2px 6px;border-radius:6px;font-size:13px}
+code{background:#0f172a;color:#e2ecf5;padding:2px 6px;border-radius:6px;font-size:13px}
 .ck{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;font-size:14.5px;width:100%;color:var(--ink)}
 .ck .box{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid #b9c1cb;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
-.ck.on{border-color:#c7d2fe;background:#f5f6ff}
+.ck.on{border-color:#cfdeec;background:#f4f8fb}
 .ck.on .box{background:var(--t);border-color:var(--t)}
 .bar{height:8px;background:#e8ecef;border-radius:99px;overflow:hidden}
 .bar div{height:100%;background:var(--t);border-radius:99px;transition:width .2s}
@@ -104,7 +104,7 @@ const EMAIL="insanmulyana@gmail.com";
 const DAFTAR={"XI-F1":["Adzka Eka Arana","Afifah Salsabila Najla Andini","Ahmad Keanu Ardiansyah","Aira Askya Putri","Alan Vikry Heldiansyah",null,null,"Aurel Putri Fortuna","Aurelian Mayshanda",null,null,"Ghiyas Rayhan",null,null,"Jihan Nur Alief",null,null,"Mikha Aulia Rahmadani",null,"Muhammad Dhuha Wijaya Arrauf",null,"Muhammad Fariz Mudzakkir",null,"Mutia Rahmah Amalia",null,"Nazifa Nur Fairy",null,"Novita Ayu Nugraha","Prita Salamadina Laila","Rameyza Haura Khairunnisa","Rasya Rahadiansyah","Syapana Dzarina Rohmawan","Tio Triharta Alamsah",null,null,null],"XI-F2":[null,null,"Ardiraya Barlian Ramadhan","Azzan Marwan Widian","Bilqis Nur Syifa",null,"Cinta Queensha Khairunnisa",null,null,"Hilal Ar'raffii Putra","Indra Hari Satria Jaya",null,"Julia Nur Qholbi","Khayliana Triayu Hutabarat","Laudya Ayu Rahmawati","Lingga Zivana Mediana",null,"Marchel Parulian Nababan","Maydeline","Mei Mei Agnia Fadilah",null,null,"Muhammad Prabu Satria Negara",null,null,"Nur Amelia","Raditya Arya Syafiq",null,"Raysa Amelia",null,null,null,null,null,"Tarina Putri Patuhi",null]};
 const KELAS=["XI-F1", "XI-F2"];
 const MISI={
- m1:{judul:"Pilihan 1 – Algoritma Antrean di Sekitarku",jenis:"Perbaikan",warna:["#dbeafe","#1e40af"],
+ m1:{judul:"Pilihan 1 – Algoritma Antrean di Sekitarku",jenis:"Perbaikan",warna:["#e7eef6","#34587d"],
   ringkas:"Amati antrean sungguhan, tulis algoritmanya, lalu bandingkan dua cara mempercepatnya.",
   pills:["Antrean (FIFO)","Algoritma deskriptif","Papan Keputusan","SDGs 9 & 11","1 hari"],
   langkah:["Amati satu antrean sungguhan selama ±15 menit: kantin, warung, fotokopi, ATM, SPBU, atau antre kamar mandi di rumah. Di tabel tulis tangan, catat <b>5 orang</b>: urutan datang, jam datang, dan jam selesai dilayani."+
@@ -115,7 +115,7 @@ const MISI={
    "Tulis <b>2 cara</b> untuk mempercepat antrean itu, lalu bandingkan dengan <b>Papan Keputusan</b>: beri nilai 1–3 untuk <b>cepat</b>, <b>murah</b>, dan <b>adil</b>. Cara dengan total terbesar adalah pilihanmu."+
    '<span class="ex"><b>Contoh:</b><br>Cara A – tambah satu kasir: cepat 3, murah 1, adil 3 → total 7<br>Cara B – pesan lewat kertas dulu: cepat 2, murah 3, adil 3 → total 8 → <b>pilih Cara B</b></span>'],
   bukti:["Foto tabel pengamatan 5 orang (tulis tangan, dengan nama, kelas, dan tanggal)","Catatan: apakah antrean mengikuti FIFO dan siapa yang paling lama menunggu","Algoritma antrean bernomor","Papan Keputusan 2 cara mempercepat antrean","Voice note 2–3 menit"]},
- m2:{judul:"Pilihan 2 – Rapikan Data Belanja Rumah",jenis:"Perbaikan",warna:["#ede9fe","#5b21b6"],
+ m2:{judul:"Pilihan 2 – Rapikan Data Belanja Rumah",jenis:"Perbaikan",warna:["#e6f0ea","#3d6b52"],
   ringkas:"Ubah catatan belanja keluarga menjadi tabel yang rapi, lalu temukan data yang berulang.",
   pills:["Tabel datar","Tabel terhubung & ID","Duplikasi","SDGs 12","1 hari"],
   langkah:["Kumpulkan catatan belanja keluarga hari ini atau kemarin (struk, catatan, atau tanyakan ke orang tua), <b>minimal 8 barang dari minimal 2 tempat</b>. Tulis tangan sebagai <b>tabel datar</b> dengan kolom: Tempat, Alamat tempat, Barang, Harga."+
@@ -226,7 +226,8 @@ async function lihatHasil(){
   o.innerHTML=(x.s==="Terverifikasi"?'<div class="ok">✓ Kirimanmu sudah diperiksa dan diterima. Kerja bagus!</div>':'<div class="ok" style="background:#fef3c7;color:#92400e">Kirimanmu perlu dilengkapi. Baca catatan guru di bawah, lalu kirim ulang ya.</div>')+
    (x.t?'<p style="margin:10px 0 0;font-size:14px">Tugas: <b>'+esc(x.t)+'</b></p>':'')+
    (x.b!=null?'<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 4px"><div style="text-align:center"><small class="mut">Nilai PSAS</small><div style="font-size:26px;font-weight:800;color:var(--mut)">'+esc(x.a)+'</div></div><div style="font-size:22px;color:var(--mut)">→</div><div style="text-align:center"><small class="mut">Nilai baru</small><div id="nb" data-a="'+esc(x.a)+'" data-b="'+esc(x.b)+'" style="font-size:34px;font-weight:800;color:var(--t);font-variant-numeric:tabular-nums">'+esc(x.a)+'</div></div></div>'+(naik>0?'<p style="text-align:center;margin:0;font-weight:700;color:var(--t)">Naik '+naik+' poin 🎉</p>':''):'')+
-   (x.c?'<p style="margin:10px 0 0;font-size:14px;line-height:1.5">Catatan guru: '+esc(x.c)+'</p>':'');
+   (x.c?'<p style="margin:10px 0 0;font-size:14px;line-height:1.5">Catatan guru: '+esc(x.c)+'</p>':'')+
+   (x.b!=null?'<p class="mut" style="margin:10px 0 0;font-size:12.5px;line-height:1.5">Nilai ini adalah <b>nilai PSAS</b>, bukan nilai rapor. Nilai rapor merupakan penggabungan nilai PSAS dengan nilai harian.</p>':'');
   hitungNaik();
  }catch(e){o.innerHTML='<p class="err">Gagal memuat. Periksa internetmu lalu coba lagi.</p>';}}
 function scrMisi(){
