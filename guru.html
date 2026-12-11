@@ -549,12 +549,12 @@ function perbTampil(x){const naik=(x.b!=null&&x.a!=null)?Math.round((x.b-x.a)*10
   (x.b!=null?'<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 4px"><div style="text-align:center"><small style="color:#64748b">Nilai PSAS</small><div style="font-size:24px;font-weight:800;color:#64748b">'+esc(x.a)+'</div></div><div style="font-size:20px;color:#64748b">→</div><div style="text-align:center"><small style="color:#64748b">Nilai baru</small><div style="font-size:30px;font-weight:800;color:#0f766e">'+esc(x.b)+'</div></div></div>'+(naik>0?'<p style="text-align:center;margin:0;font-weight:700;color:#0f766e">Naik '+naik+' poin </p>':''):'')+
   (x.c?'<p style="margin:10px 0 0;font-size:14px;line-height:1.5">Catatan guru: '+esc(x.c)+'</p>':'');}
 function perbPratinjau(){const hal=G.pvh||perbHal(G.pk||"XII");return '<div class="card" id="pPv"><h3 style="margin-top:0">Halaman perbaikan seperti yang dilihat murid</h3><div class="erow"><select id="pPh"><option value="perbaikan-xi.html"'+(hal==="perbaikan-xi.html"?" selected":"")+'>Kelas XI</option><option value="perbaikan.html"'+(hal==="perbaikan.html"?" selected":"")+'>Kelas XII</option></select></div><p class="small">Mode pratinjau: Bapak bisa membuka Pilihan 1, Pilihan 2, dan Penambahan Nilai tanpa masuk sebagai murid. Tidak ada yang tersimpan.</p>'+
- '<div class="btnrow"><a class="gbtn" href="'+hal+'?pratinjau=1" target="_blank" rel="noopener">Buka di tab baru ↗</a></div>'+
- '<iframe src="'+hal+'?pratinjau=1" title="Pratinjau halaman perbaikan" style="width:390px;max-width:100%;height:720px;border:1px solid var(--line);border-radius:22px;display:block;margin:10px auto 0;background:#fff"></iframe></div>';}
+ '<div class="btnrow"><a class="gbtn" href="'+hal+'?pratinjau=1&v='+Date.now()+'" target="_blank" rel="noopener">Buka di tab baru ↗</a></div>'+
+ '<iframe src="'+hal+'?pratinjau=1&v='+Date.now()+'" title="Pratinjau halaman perbaikan" style="width:390px;max-width:100%;height:720px;border:1px solid var(--line);border-radius:22px;display:block;margin:10px auto 0;background:#fff"></iframe></div>';}
 const perbUnggah=async e=>{const f=e.target.files[0];if(!f)return;flash("Membaca file…");
    try{const D=Object.assign({},perbData()||{},perbParse(await bacaXlsx(await f.arrayBuffer())));localStorage.setItem(PERB_KEY,JSON.stringify(D));G.perb=D;G.perbIds={};G.pk=Object.keys(D).sort()[0];gRender();
     flash("✓ Data dimuat: "+Object.keys(D).sort().map(k=>k+" ("+D[k].length+")").join(", ")+".","ok");}catch(err){flash("Gagal membaca file: "+esc(err.message||err),"err");}};;
-function perbPvBind(){const s=$("pPh");if(s)s.onchange=e=>{G.pvh=e.target.value;const c=$("pPv");c.querySelector("iframe").src=G.pvh+"?pratinjau=1";c.querySelector("a.gbtn").href=G.pvh+"?pratinjau=1";};}
+function perbPvBind(){const s=$("pPh");if(s)s.onchange=e=>{G.pvh=e.target.value;const c=$("pPv");const u=G.pvh+"?pratinjau=1&v="+Date.now();c.querySelector("iframe").src=u;c.querySelector("a.gbtn").href=u;};}
 function tabPerb(){
  const D=perbData();
  if(!D){gShell('<div class="card"><h2 style="margin-top:0">Perbaikan nilai: muat data murid dulu</h2>'+
