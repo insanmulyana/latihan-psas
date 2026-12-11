@@ -10,7 +10,21 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
 .wrap{max-width:560px;margin:0 auto;padding:16px}
-header{background:#0f766e;color:#fff;border-radius:12px;padding:18px}
+header{background:#1e293b;color:#fff;border-radius:12px;padding:18px}
+.lv{margin-top:18px;padding:2px 0}
+.lv.xi{--pri:#4338ca;--pbg:#eef2ff;--pbd:#a5b4fc;--pfg:#3730a3}
+.lv.xii{--pri:#0f766e;--pbg:#f0fdfa;--pbd:#5eead4;--pfg:#115e59}
+@media (prefers-color-scheme:dark){.lv.xi{--pri:#a5b4fc;--pbg:#1e1b4b;--pbd:#4338ca;--pfg:#c7d2fe}.lv.xii{--pri:#2dd4bf;--pbg:#042f2e;--pbd:#0f766e;--pfg:#99f6e4}}
+.lv h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lv h2 .tg{background:var(--pri);color:#fff;border-radius:99px;padding:3px 10px;font-size:13px}
+@media (prefers-color-scheme:dark){.lv h2 .tg{color:#0f172a}}
+.lv .pb{background:var(--pbg);border-color:var(--pbd);color:var(--pfg)}
+.lv .pb small{color:var(--pfg);opacity:.85}
+.lv .sub{font-size:14px;margin:16px 0 6px;color:var(--mut);font-weight:bold}
+.btn,.pb{transition:transform .3s cubic-bezier(.32,.72,0,1),box-shadow .3s ease,border-color .25s ease}
+@media (hover:hover){.btn:not(.off):hover,.pb:not(.off):hover{transform:translateY(-2px);box-shadow:0 8px 20px -12px rgba(15,23,42,.45)}}
+.btn:not(.off):active,.pb:not(.off):active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.btn,.pb{transition:none}}
 h1{margin:0;font-size:20px}
 header p{margin:4px 0 0;opacity:.9;font-size:14px}
 h2{font-size:16px;margin:22px 0 8px;color:var(--mut)}
@@ -33,16 +47,21 @@ h2{font-size:16px;margin:22px 0 8px;color:var(--mut)}
 <body>
 <div class="wrap">
 <header><h1>Latihan PSAS Ganjil – Informatika</h1><p>SMA Kartika XIX-1 Bandung • Tahun Pelajaran 2026/2027</p></header>
-<h2>Kelas XI (XI-F1, XI-F2, XI-F3, XI-F5)</h2>
-<div class="vrow"><a class="btn" href="xi-v1.html" data-buka="2026-12-02T20:31:00+07:00" data-tutup="2026-12-08T23:59:00+07:00">Kelas XI – Versi 1<small></small></a><a class="pb" href="pembahasan-xi-v1.html" data-pb="XI">📖 Pembahasan<small></small></a></div>
-<div class="vrow"><a class="btn" href="xi-v2.html" data-buka="2026-12-02T20:31:00+07:00" data-tutup="2026-12-08T23:59:00+07:00">Kelas XI – Versi 2<small></small></a><a class="pb" href="pembahasan-xi-v2.html" data-pb="XI">📖 Pembahasan<small></small></a></div>
-<h2>Kelas XII (XII-F1, XII-F4, XII-F6, XII-F8)</h2>
-<div class="vrow"><a class="btn" href="xii-v1.html" data-buka="" data-tutup="2026-12-02T23:59:00+07:00">Kelas XII – Versi 1<small></small></a><a class="pb" href="pembahasan-xii-v1.html" data-pb="XII">📖 Pembahasan<small></small></a></div>
-<div class="vrow"><a class="btn" href="xii-v2.html" data-buka="2026-11-30T06:00:00+07:00" data-tutup="2026-12-02T23:59:00+07:00">Kelas XII – Versi 2<small></small></a><a class="pb" href="pembahasan-xii-v2.html" data-pb="XII">📖 Pembahasan<small></small></a></div>
-<h2>Perbaikan dan Penambahan</h2>
-<a class="btn" href="perbaikan-xi.html" style="border-left-color:#b45309">Perbaikan Nilai Informatika – Kelas XI<small>Kelas XI-F1 dan XI-F2 · pilih satu tugas, kerjakan dalam 1 hari, kirim lewat Gmail atau WhatsApp</small></a>
-<a class="btn" href="perbaikan.html" style="border-left-color:#b45309">Perbaikan Nilai Informatika – Kelas XII<small>Pilih satu tugas, kerjakan dalam 1 hari, kirim lewat Gmail atau WhatsApp</small></a>
-<p class="note">Kerjakan versi latihan yang sedang dibuka. <b>📖 Pembahasan</b> berisi kunci dan penjelasan setiap soal; tombolnya aktif sesuai jadwal dan ditutup kembali pada hari ujian PSAS. Buka di Chrome (Android) atau Safari (iPhone), jangan dari dalam aplikasi WhatsApp.</p>
+<section class="lv xi">
+<h2><span class="tg">Kelas XI</span>XI-F1, XI-F2, XI-F3, XI-F5</h2>
+<div class="vrow"><a class="btn" href="xi-v1.html" data-buka="2026-12-02T20:31:00+07:00" data-tutup="2026-12-08T23:59:00+07:00">Kelas XI – Versi 1<small></small></a><a class="pb" href="pembahasan-xi-v1.html" data-pb="XI">Pembahasan<small></small></a></div>
+<div class="vrow"><a class="btn" href="xi-v2.html" data-buka="2026-12-02T20:31:00+07:00" data-tutup="2026-12-08T23:59:00+07:00">Kelas XI – Versi 2<small></small></a><a class="pb" href="pembahasan-xi-v2.html" data-pb="XI">Pembahasan<small></small></a></div>
+<div class="sub">Perbaikan dan penambahan nilai</div>
+<a class="btn" href="perbaikan-xi.html">Perbaikan Nilai Informatika – Kelas XI<small>Kelas XI-F1 dan XI-F2 · pilih satu tugas, kerjakan dalam 1 hari, kirim lewat Gmail atau WhatsApp</small></a>
+</section>
+<section class="lv xii">
+<h2><span class="tg">Kelas XII</span>XII-F1, XII-F4, XII-F6, XII-F8</h2>
+<div class="vrow"><a class="btn" href="xii-v1.html" data-buka="" data-tutup="2026-12-02T23:59:00+07:00">Kelas XII – Versi 1<small></small></a><a class="pb" href="pembahasan-xii-v1.html" data-pb="XII">Pembahasan<small></small></a></div>
+<div class="vrow"><a class="btn" href="xii-v2.html" data-buka="2026-11-30T06:00:00+07:00" data-tutup="2026-12-02T23:59:00+07:00">Kelas XII – Versi 2<small></small></a><a class="pb" href="pembahasan-xii-v2.html" data-pb="XII">Pembahasan<small></small></a></div>
+<div class="sub">Perbaikan dan penambahan nilai</div>
+<a class="btn" href="perbaikan.html">Perbaikan Nilai Informatika – Kelas XII<small>Kelas XII-F1, XII-F4, XII-F6, XII-F8 · pilih satu tugas, kerjakan dalam 1 hari, kirim lewat Gmail atau WhatsApp</small></a>
+</section>
+<p class="note">Kerjakan versi latihan yang sedang dibuka. <b>Pembahasan</b> berisi kunci dan penjelasan setiap soal; tombolnya aktif sesuai jadwal dan ditutup kembali pada hari ujian PSAS. Buka di Chrome (Android) atau Safari (iPhone), jangan dari dalam aplikasi WhatsApp.</p>
 </div>
 <script>
 (function(){
