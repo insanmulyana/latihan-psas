@@ -540,6 +540,7 @@ function perbParse(rows){
  return D;}
 function perbHitung(v,s){if(v==null)return "";if(v<PERB_KKTP)return Math.max(v,Math.min(PERB_KKTP,Math.round(s/16*100)));return Math.min(100,Math.round((v+(s>=16?5:s>=14?3:s>=12?2:0))*100)/100);}
 async function perbSiapkan(k){
+ if(!G.perbCfg){try{G.perbCfg=JSON.parse(await ambilFile("perbaikan-config.json")||"{}");}catch(e){G.perbCfg={};}}
  if(!G.perbHasil){const t=await ambilFile("hasil-perbaikan.json").catch(()=>"{}");try{G.perbHasil=JSON.parse(t||"{}");}catch(e){G.perbHasil={};}}
  G.perbIds=G.perbIds||{};const L=G.perb[k]||[];
  for(let a=1;a<=L.length;a++){const m=L[a-1];if(m&&G.perbIds[k+"|"+a]===undefined)G.perbIds[k+"|"+a]=await perbId(k,a,m.i);}}
@@ -555,6 +556,36 @@ const perbUnggah=async e=>{const f=e.target.files[0];if(!f)return;flash("Membaca
    try{const D=Object.assign({},perbData()||{},perbParse(await bacaXlsx(await f.arrayBuffer())));localStorage.setItem(PERB_KEY,JSON.stringify(D));G.perb=D;G.perbIds={};G.pk=Object.keys(D).sort()[0];gRender();
     flash("✓ Data dimuat: "+Object.keys(D).sort().map(k=>k+" ("+D[k].length+")").join(", ")+".","ok");}catch(err){flash("Gagal membaca file: "+esc(err.message||err),"err");}};;
 function perbPvBind(){const s=$("pPh");if(s)s.onchange=e=>{G.pvh=e.target.value;const c=$("pPv");const u=G.pvh+"?pratinjau=1&v="+Date.now();c.querySelector("iframe").src=u;c.querySelector("a.gbtn").href=u;};}
+const perbLokal=s=>{if(!s)return "";const d=new Date(new Date(s).getTime()+7*3600e3);return d.toISOString().slice(0,16);};
+const perbFmt=s=>{const d=new Date(s),z={timeZone:"Asia/Jakarta"};return d.toLocaleDateString("id-ID",Object.assign({weekday:"long",day:"numeric",month:"long",year:"numeric"},z))+" pukul "+d.toLocaleTimeString("id-ID",Object.assign({hour:"2-digit",minute:"2-digit",hour12:false},z)).replace(":",".")+" WIB";};
+function perbAturCard(){const C=G.perbCfg||{};
+ return '<div class="card" id="pAt"><h3 style="margin-top:0">Pengaturan pengumpulan</h3><p class="small">Buka lagi perbaikan untuk memberi kesempatan murid yang belum mengumpulkan. Halaman murid dan halaman depan ikut berubah ±1 menit setelah disimpan.</p>'+
+ ["XI","XII"].map(t=>{const x=C[t]||{},buka=!!x.batas&&Date.now()<=new Date(x.batas).getTime();
+  return '<div style="border-top:1px solid var(--line);padding:12px 0 4px"><div class="erow" style="align-items:center"><b style="min-width:76px">Kelas '+t+'</b>'+
+  '<span style="border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;'+(buka?'background:#dcfce7;color:#166534':'background:#e2e8f0;color:#475569')+'">'+(buka?"Dibuka":"Ditutup")+'</span>'+
+  '<span class="small">'+(x.batas?(buka?"sampai ":"sejak ")+perbFmt(x.batas):"belum diatur")+'</span></div>'+
+  '<div class="erow" style="align-items:center"><label class="small">Batas baru <input type="datetime-local" data-bt="'+t+'" value="'+perbLokal(x.batas)+'"></label>'+
+  '<select data-kh="'+t+'"><option value="semua">Untuk semua murid</option><option value="belum"'+(x.khusus?" selected":"")+'>Hanya yang belum punya hasil / perlu dilengkapi</option></select></div>'+
+  '<div class="btnrow"><button data-sv="'+t+'" class="pri">Simpan & buka</button>'+(buka?'<button data-tt="'+t+'">Tutup sekarang</button>':'')+'</div>'+
+  (x.khusus?'<p class="small">Boleh mengirim: '+Object.keys(x.khusus).sort().map(k=>'<b>'+esc(k)+'</b> absen '+(x.khusus[k].join(", ")||"–")).join(" · ")+'</p>':'')+'</div>';}).join("")+
+ '<p class="small">"Hanya yang belum punya hasil" dihitung dari hasil yang sudah Bapak simpan di tab ini. Simpan dulu hasil murid yang sudah mengumpulkan supaya mereka tidak ikut terbuka.</p></div>';}
+function perbAturBind(){
+ const simpanCfg=async(t,ubah,pesan)=>{if(!G.token){flash("Untuk menyimpan, isi token GitHub dulu di tab <b>Pengaturan</b>.","err");return;}if(G.busy)return;G.busy=true;flash("Menyimpan pengaturan…");
+  try{const cur=JSON.parse(await ambilFile("perbaikan-config.json")||"{}");
+   cur[t]=Object.assign({},cur[t]||{},ubah);
+   await commitFiles({"perbaikan-config.json":JSON.stringify(cur,null,1)+"\n"},"Pengaturan perbaikan Kelas "+t);
+   G.perbCfg=cur;gRender();flash(pesan,"ok");}catch(e){flash("Gagal menyimpan: "+errText(e),"err");}finally{G.busy=false;}};
+ document.querySelectorAll("[data-sv]").forEach(b=>b.onclick=async()=>{const t=b.dataset.sv,v=document.querySelector('[data-bt="'+t+'"]').value,kh=document.querySelector('[data-kh="'+t+'"]').value;
+  if(!v){flash("Isi tanggal dan jam batas dulu.","err");return;}
+  const batas=v.slice(0,16)+":59+07:00";if(new Date(batas).getTime()<=Date.now()){flash("Batas harus setelah waktu sekarang.","err");return;}
+  let khusus=null;
+  if(kh==="belum"){const ks=Object.keys(G.perb||{}).filter(k=>t==="XI"?/^XI-/.test(k):/^XII-/.test(k)).sort();
+   if(!ks.length){flash("Muat dulu file data murid Kelas "+t+" (tombol Tambah file kelas lain).","err");return;}
+   flash("Menghitung murid yang belum punya hasil…");khusus={};
+   for(const k of ks){await perbSiapkan(k);khusus[k]=[];(G.perb[k]||[]).forEach((m,i)=>{if(!m||(m.v!=null&&m.v>PERB_MAKS))return;const x=G.perbHasil[G.perbIds[k+"|"+(i+1)]];if(!x||x.s!=="Terverifikasi")khusus[k].push(i+1);});}}
+  simpanCfg(t,{batas,khusus},"Perbaikan Kelas "+t+" dibuka sampai "+perbFmt(batas)+(khusus?" untuk "+Object.values(khusus).reduce((a,l)=>a+l.length,0)+" murid yang belum punya hasil.":" untuk semua murid."));});
+ document.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{const t=b.dataset.tt;if(!confirm("Tutup pengumpulan perbaikan Kelas "+t+" sekarang?"))return;
+  simpanCfg(t,{batas:new Date(Date.now()-60000).toISOString()},"Pengumpulan Kelas "+t+" ditutup.");});}
 function tabPerb(){
  const D=perbData();
  if(!D){gShell('<div class="card"><h2 style="margin-top:0">Perbaikan nilai: muat data murid dulu</h2>'+
@@ -579,7 +610,7 @@ function tabPerb(){
   '<label style="font-weight:bold;font-size:14px">Catatan untuk murid</label><textarea id="pC" rows="2" placeholder="Contoh: Data meteranmu lengkap, aturan JIKA–MAKA-nya tepat.">'+esc(x.c||"")+'</textarea>'+
   '<label style="font-weight:bold;font-size:14px;margin-top:10px;display:block">Pratinjau: yang akan dilihat murid</label><div id="pPrev" style="max-width:380px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;color:#0f172a"></div>'+
   '<div class="btnrow"><button id="pSave" class="pri">Simpan & tampilkan ke murid</button>'+(x.s?'<button id="pDel">Hapus hasil</button>':'')+'<button id="pX">Tutup</button></div></div>';}
- gShell(ed+'<div class="card"><div class="erow" style="align-items:center"><select id="pK">'+ks.map(x=>'<option'+(x===k?" selected":"")+'>'+x+'</option>').join("")+'</select>'+
+ gShell(ed+perbAturCard()+'<div class="card"><div class="erow" style="align-items:center"><select id="pK">'+ks.map(x=>'<option'+(x===k?" selected":"")+'>'+x+'</option>').join("")+'</select>'+
   '<span class="small">Sudah diperiksa: <b>'+sudah+'</b> dari '+daftar.length+' murid (nilai di atas '+PERB_MAKS+' tidak ditampilkan)</span></div>'+
   '<div class="tw"><table class="t rk"><thead><tr><th>Absen</th><th>Nama</th><th>PSAS</th><th>Hasil</th><th></th></tr></thead><tbody>'+
   daftar.map(o=>{const x=hasilOf(o.a);return '<tr><td>'+o.a+'</td><td>'+esc(o.m.n)+'</td><td>'+esc(o.m.v==null?"–":o.m.v)+'</td><td class="'+(x?(x.s==="Terverifikasi"?"ok":"no"):"")+'">'+(x?esc(x.s)+(x.b!=null?" → "+esc(x.b):""):"–")+'</td><td><button data-pa="'+o.a+'">'+(x?"Ubah":"Periksa")+'</button></td></tr>';}).join("")+
@@ -588,7 +619,8 @@ function tabPerb(){
  $("pK").onchange=e=>{G.pk=e.target.value;G.pa=0;G.pvh=null;gRender();};
  $("pf").onchange=perbUnggah;perbPvBind();
  document.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{G.pa=+b.dataset.pa;gRender();window.scrollTo(0,0);});
- $("pRe").onclick=()=>{G.perbHasil=null;gRender();};
+ $("pRe").onclick=()=>{G.perbHasil=null;G.perbCfg=null;gRender();};
+ perbAturBind();
  $("pGanti").onclick=()=>{if(!confirm("Hapus data murid dari perangkat ini lalu pilih file baru?"))return;localStorage.removeItem(PERB_KEY);G.perb=null;G.perbIds={};G.pa=0;gRender();};
  if(!$("pEd"))return;
  const a=G.pa,m=L[a-1],id=G.perbIds[k+"|"+a];
@@ -599,7 +631,7 @@ function tabPerb(){
  document.querySelectorAll("[data-rb]").forEach(e=>e.onchange=()=>upd(true));["pS","pT"].forEach(i=>$(i).onchange=prev);["pB","pC"].forEach(i=>$(i).oninput=prev);upd(false);
  $("pX").onclick=()=>{G.pa=0;gRender();};
  const simpan=async(entry)=>{if(!G.token){flash("Untuk menyimpan, isi token GitHub dulu di tab <b>Pengaturan</b>.","err");return;}if(G.busy)return;G.busy=true;flash("Menyimpan…");
-  try{let cur={};try{cur=JSON.parse(await ambilFile("hasil-perbaikan.json")||"{}");}catch(e){cur={};}
+  try{const cur=JSON.parse(await ambilFile("hasil-perbaikan.json")||"{}");
    if(entry)cur[id]=entry;else delete cur[id];
    await commitFiles({"hasil-perbaikan.json":JSON.stringify(cur,null,0)+"\n"},"Hasil perbaikan nilai: "+k+" absen "+a);
    G.perbHasil=cur;G.pa=0;gRender();flash("✓ "+(entry?"Hasil "+esc(m.n)+" disimpan. Murid bisa melihatnya ±1 menit lagi.":"Hasil dihapus."),"ok");}
